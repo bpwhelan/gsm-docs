@@ -6,6 +6,7 @@ import VideoTutorial from '@site/src/components/VideoTutorial';
 import { CardGrid, NavCard } from '@site/src/components/NavCard';
 import Steps from '@site/src/components/Steps';
 import KeyCombo from '@site/src/components/KeyCombo';
+import BoxColor from '@site/src/components/BoxColor';
 import { TextSourceDecisionFlow, GsmLoopDiagram } from '@site/src/components/FlowDiagrams';
 
 export default {
@@ -18,6 +19,7 @@ export default {
   NavCard,
   Steps,
   KeyCombo,
+  BoxColor,
   TextSourceDecisionFlow,
   GsmLoopDiagram,
 };

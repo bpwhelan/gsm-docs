@@ -107,11 +107,11 @@ Edit zones in **Capture areas** or the standalone **OCR Area Selector**. Modifie
 
 | Color | How to Draw | What It Does | When to Use It |
 |---|---|---|---|
-| **Green** *(Text / Primary)* | Click + Drag | Scanned by Auto and Manual OCR. | Main dialogue and subtitles. |
-| **Orange** *(Exclusion)* | <KeyCombo keys="Shift" /> + Drag | Masked out and ignored. | Speaker tags, button prompts (`A` / `X`), overlapping mini-maps. |
-| **Purple** *(Menu / Secondary)* | <KeyCombo keys="Ctrl" /> + Drag | Skipped by Auto OCR; scanned **only** via **Menu OCR** hotkey. | Item descriptions, skill trees, quest logs, side menus. |
-| **Cyan** *(Exclusive)* | <KeyCombo keys="Alt" /> + Drag | When text sits fully inside Cyan, **all outside text is ignored** that frame. | Dialogue choices or popups over dialogue boxes. |
-| **Black** *(Black Hole)* | <KeyCombo keys="Ctrl+Alt" /> + Drag | Any target-language text inside **discards the entire frame**. | Pause menus, title headers, battle HUDs. *(Bypassed by manual Green-area OCR.)* |
+| <BoxColor color="green" subtitle="Text / Primary">Green</BoxColor> | Click + Drag | Scanned by Auto and Manual OCR. | Main dialogue and subtitles. |
+| <BoxColor color="orange" subtitle="Exclusion">Orange</BoxColor> | <KeyCombo keys="Shift" /> + Drag | Masked out and ignored. | Speaker tags, button prompts (`A` / `X`), overlapping mini-maps. |
+| <BoxColor color="purple" subtitle="Menu / Secondary">Purple</BoxColor> | <KeyCombo keys="Ctrl" /> + Drag | Skipped by Auto OCR; scanned **only** via **Menu OCR** hotkey. | Item descriptions, skill trees, quest logs, side menus. |
+| <BoxColor color="cyan" subtitle="Exclusive">Cyan</BoxColor> | <KeyCombo keys="Alt" /> + Drag | When text sits fully inside Cyan, **all outside text is ignored** that frame. | Dialogue choices or popups over dialogue boxes. |
+| <BoxColor color="black" subtitle="Black Hole">Black</BoxColor> | <KeyCombo keys="Ctrl+Alt" /> + Drag | Any target-language text inside **discards the entire frame**. | Pause menus, title headers, battle HUDs. *(Bypassed by manual Green-area OCR.)* |
 
 <ImageFrame
   src="/img/features/ocr/menu-box-filtering.png"
