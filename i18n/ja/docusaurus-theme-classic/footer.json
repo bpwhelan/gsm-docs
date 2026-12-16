@@ -1,0 +1,82 @@
+{
+  "link.title.Get Started": {
+    "message": "はじめよう",
+    "description": "The title of the footer links column with title=Get Started in the footer"
+  },
+  "link.title.Core Features": {
+    "message": "主な機能",
+    "description": "The title of the footer links column with title=Core Features in the footer"
+  },
+  "link.title.Community": {
+    "message": "コミュニティ",
+    "description": "The title of the footer links column with title=Community in the footer"
+  },
+  "link.title.Project": {
+    "message": "プロジェクト",
+    "description": "The title of the footer links column with title=Project in the footer"
+  },
+  "link.item.label.Welcome to GSM": {
+    "message": "GSM へようこそ",
+    "description": "The label of footer link with label=Welcome to GSM linking to /docs/overview"
+  },
+  "link.item.label.Quick Start & First Card": {
+    "message": "クイックスタート",
+    "description": "The label of footer link with label=Quick Start & First Card linking to /docs/getting-started"
+  },
+  "link.item.label.Anki & Dictionaries": {
+    "message": "Anki と辞書の設定",
+    "description": "The label of footer link with label=Anki & Dictionaries linking to /docs/getting-started/yomitan-anki"
+  },
+  "link.item.label.Troubleshooting & FAQ": {
+    "message": "トラブルシューティングと FAQ",
+    "description": "The label of footer link with label=Troubleshooting & FAQ linking to /docs/troubleshooting"
+  },
+  "link.item.label.OCR & Screen Reading": {
+    "message": "OCR（画面文字認識）",
+    "description": "The label of footer link with label=OCR & Screen Reading linking to /docs/features/ocr"
+  },
+  "link.item.label.Text Hooking": {
+    "message": "テキストフック",
+    "description": "The label of footer link with label=Text Hooking linking to /docs/features/text-hook"
+  },
+  "link.item.label.In-Game Overlay": {
+    "message": "ゲーム内オーバーレイ",
+    "description": "The label of footer link with label=In-Game Overlay linking to /docs/features/overlay"
+  },
+  "link.item.label.Anki Enhancement": {
+    "message": "Anki カード自動強化",
+    "description": "The label of footer link with label=Anki Enhancement linking to /docs/features/anki-enhancement"
+  },
+  "link.item.label.Discord Server": {
+    "message": "Discord サーバー",
+    "description": "The label of footer link with label=Discord Server linking to https://discord.gg/yP8Qse6bb8"
+  },
+  "link.item.label.YouTube Channel": {
+    "message": "YouTube チャンネル",
+    "description": "The label of footer link with label=YouTube Channel linking to https://www.youtube.com/@GameSentenceMiner"
+  },
+  "link.item.label.Blog & Updates": {
+    "message": "ブログ・更新情報",
+    "description": "The label of footer link with label=Blog & Updates linking to /blog"
+  },
+  "link.item.label.Download GSM": {
+    "message": "GSM をダウンロード",
+    "description": "The label of footer link with label=Download GSM linking to https://github.com/bpwhelan/GameSentenceMiner/releases/latest"
+  },
+  "link.item.label.GitHub Repository": {
+    "message": "GitHub リポジトリ",
+    "description": "The label of footer link with label=GitHub Repository linking to https://github.com/bpwhelan/GameSentenceMiner"
+  },
+  "link.item.label.Legacy Docs (Python/Electron)": {
+    "message": "レガシー版ドキュメント (Python/Electron)",
+    "description": "The label of footer link with label=Legacy Docs (Python/Electron) linking to /docs/legacy/overview"
+  },
+  "link.item.label.Support on Ko-Fi": {
+    "message": "Ko-Fi で支援する",
+    "description": "The label of footer link with label=Support on Ko-Fi linking to https://ko-fi.com/beangate"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 Beangate · GameSentenceMiner ドキュメント",
+    "description": "The footer copyright"
+  }
+}

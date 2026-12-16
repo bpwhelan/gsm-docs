@@ -1,0 +1,96 @@
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.5rem 0;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 768px) {
+  .grid2,
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid var(--gsm-border-subtle);
+  background: var(--gsm-surface-1);
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--gsm-card-shadow-hover);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.iconBox {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gsm-accent-glow);
+  color: var(--ifm-color-primary);
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: var(--gsm-surface-2);
+  color: var(--gsm-text-muted);
+  border: 1px solid var(--gsm-border-subtle);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ifm-heading-color);
+  margin-bottom: 0.35rem;
+}
+
+.arrow {
+  color: var(--gsm-text-muted);
+  transition: transform 160ms ease, color 160ms ease;
+  flex-shrink: 0;
+}
+
+.card:hover .arrow {
+  transform: translateX(3px);
+  color: var(--ifm-color-primary);
+}
+
+.cardDesc {
+  margin: 0 !important;
+  font-size: 0.88rem;
+  line-height: 1.55 !important;
+  color: var(--gsm-text-muted);
+}

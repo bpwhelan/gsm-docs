@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects (query strings like ?docusaurus-data-navbar=false are preserved automatically)
+/docs/guides/ai-features /docs/features/ai-features 301
+/ja/docs/guides/ai-features /ja/docs/features/ai-features 301
+/docs/how-to-use-gsm /docs/getting-started 301
+/ja/docs/how-to-use-gsm /ja/docs/getting-started 301
+/legacy /docs/legacy/overview 301
+/legacy/* /docs/legacy/:splat 301
+/ja/legacy /ja/docs/legacy/overview 301
+/ja/legacy/* /ja/docs/legacy/:splat 301

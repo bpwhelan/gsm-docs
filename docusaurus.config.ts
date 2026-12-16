@@ -2,43 +2,69 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
-
 const config: Config = {
-  title: 'GameSentenceMiner Documentation',
-  tagline: 'Game your way to language fluency',
+  title: 'GameSentenceMiner',
+  tagline: 'Turn your gaming time into language fluency.',
   favicon: 'img/favicon.ico',
 
-  // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    v4: true,
   },
 
-  // Set the production url of your site here
   url: 'https://docs.gamesentenceminer.com',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'Beangate', // Usually your GitHub org/user name.
-  projectName: 'GameSentenceMiner', // Usually your repo name.
+  organizationName: 'Beangate',
+  projectName: 'GameSentenceMiner',
 
   onBrokenLinks: 'throw',
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
+  markdown: {
+    mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
+  },
+
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'ja'],
-    // localeConfigs: {
-    //   ['en']: {
-    //     translate: true,
-    //   },
-    // },
+    localeConfigs: {
+      en: {
+        label: 'English',
+        htmlLang: 'en-US',
+      },
+      ja: {
+        label: '日本語',
+        htmlLang: 'ja-JP',
+      },
+    },
   },
+
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect',
+        href: 'https://fonts.googleapis.com',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossorigin: 'anonymous',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap',
+      },
+    },
+  ],
 
   presets: [
     [
@@ -46,17 +72,31 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-            editUrl:
-            'https://github.com/bpwhelan/gsm-docs/edit/main/',
+          editUrl: 'https://github.com/bpwhelan/gsm-docs/edit/main/',
+          showLastUpdateTime: false,
+          lastVersion: 'current',
+          versions: {
+            current: {
+              label: 'Current (Desktop App)',
+              path: '',
+              banner: 'none',
+              badge: false,
+            },
+            legacy: {
+              label: 'Legacy (Python / Electron)',
+              path: 'legacy',
+              banner: 'unmaintained',
+              badge: true,
+            },
           },
-          blog: {
-            showReadingTime: true,
-            feedOptions: {
+        },
+        blog: {
+          showReadingTime: true,
+          feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
-            },
-            editUrl:
-            'https://github.com/bpwhelan/gsm-docs/edit/main/',
+          },
+          editUrl: 'https://github.com/bpwhelan/gsm-docs/edit/main/',
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
           onUntruncatedBlogPosts: 'warn',
@@ -68,13 +108,47 @@ const config: Config = {
     ],
   ],
 
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {
+            from: '/docs/guides/ai-features',
+            to: '/docs/features/ai-features',
+          },
+          {
+            from: '/docs/how-to-use-gsm',
+            to: '/docs/getting-started',
+          },
+          {
+            from: '/legacy',
+            to: '/docs/legacy/overview',
+          },
+        ],
+      },
+    ],
+  ],
+
   themeConfig: {
+    image: 'img/icon.png',
     colorMode: {
       defaultMode: 'dark',
       respectPrefersColorScheme: false,
     },
+    docs: {
+      sidebar: {
+        hideable: true,
+        autoCollapseCategories: false,
+      },
+    },
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 3,
+    },
     navbar: {
       title: 'GameSentenceMiner',
+      hideOnScroll: false,
       logo: {
         alt: 'GameSentenceMiner Logo',
         src: 'img/logo.svg',
@@ -86,34 +160,86 @@ const config: Config = {
           position: 'left',
           label: 'Guide',
         },
-        { to: '/blog', label: 'Blog', position: 'left' },
         {
-          href: 'https://discord.gg/yP8Qse6bb8',
-          className: 'header-discord-link',
-          "aria-label": "Discord server",
+          to: '/docs/getting-started',
+          label: 'Quick Start',
           position: 'left',
         },
         {
-          href: 'https://github.com/bpwhelan/GameSentenceMiner',
-          className: 'header-github-link',
-          "aria-label": "GitHub repository",
+          to: '/docs/troubleshooting',
+          label: 'Troubleshooting',
+          position: 'left',
+        },
+        {
+          to: '/blog',
+          label: 'Blog',
+          position: 'left',
+        },
+        {
+          type: 'docsVersionDropdown',
           position: 'right',
+          dropdownActiveClassDisabled: true,
         },
         {
           type: 'localeDropdown',
           position: 'right',
-        }
+        },
+        {
+          href: 'https://discord.gg/yP8Qse6bb8',
+          className: 'header-discord-link',
+          'aria-label': 'Discord server',
+          position: 'right',
+        },
+        {
+          href: 'https://github.com/bpwhelan/GameSentenceMiner',
+          className: 'header-github-link',
+          'aria-label': 'GitHub repository',
+          position: 'right',
+        },
       ],
     },
     footer: {
       style: 'dark',
       links: [
         {
-          title: 'Docs',
+          title: 'Get Started',
           items: [
             {
-              label: 'Guide',
+              label: 'Welcome to GSM',
               to: '/docs/overview',
+            },
+            {
+              label: 'Quick Start & First Card',
+              to: '/docs/getting-started',
+            },
+            {
+              label: 'Anki & Dictionaries',
+              to: '/docs/getting-started/yomitan-anki',
+            },
+            {
+              label: 'Troubleshooting & FAQ',
+              to: '/docs/troubleshooting',
+            },
+          ],
+        },
+        {
+          title: 'Core Features',
+          items: [
+            {
+              label: 'OCR & Screen Reading',
+              to: '/docs/features/ocr',
+            },
+            {
+              label: 'Text Hooking',
+              to: '/docs/features/text-hook',
+            },
+            {
+              label: 'In-Game Overlay',
+              to: '/docs/features/overlay',
+            },
+            {
+              label: 'Anki Enhancement',
+              to: '/docs/features/anki-enhancement',
             },
           ],
         },
@@ -121,49 +247,78 @@ const config: Config = {
           title: 'Community',
           items: [
             {
-              label: 'Discord',
+              label: 'Discord Server',
               href: 'https://discord.gg/yP8Qse6bb8',
-            }
+            },
+            {
+              label: 'YouTube Channel',
+              href: 'https://www.youtube.com/@GameSentenceMiner',
+            },
+            {
+              label: 'Blog & Updates',
+              to: '/blog',
+            },
           ],
         },
         {
-          title: 'More',
+          title: 'Project',
           items: [
             {
-              label: 'GitHub',
+              label: 'Download GSM',
+              href: 'https://github.com/bpwhelan/GameSentenceMiner/releases/latest',
+            },
+            {
+              label: 'GitHub Repository',
               href: 'https://github.com/bpwhelan/GameSentenceMiner',
             },
             {
-              label: 'YouTube',
-              href: 'https://www.youtube.com/@GameSentenceMiner',
+              label: 'Legacy Docs (Python/Electron)',
+              to: '/docs/legacy/overview',
+            },
+            {
+              label: 'Support on Ko-Fi',
+              href: 'https://ko-fi.com/beangate',
             },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Beangate, Built with Docusaurus.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Beangate · GameSentenceMiner Documentation`,
     },
     prism: {
       theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      darkTheme: prismThemes.oneDark,
+      additionalLanguages: ['bash', 'json', 'powershell', 'toml', 'yaml', 'ini', 'markup-templating', 'handlebars'],
+    },
+    mermaid: {
+      theme: { light: 'neutral', dark: 'dark' },
+      options: {
+        flowchart: {
+          htmlLabels: true,
+          useMaxWidth: true,
+          padding: 16,
+          nodeSpacing: 45,
+          rankSpacing: 52,
+          curve: 'basis',
+        },
+        themeVariables: {
+          fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+          fontSize: '14px',
+        },
+      },
     },
   } satisfies Preset.ThemeConfig,
+
   themes: [
+    '@docusaurus/theme-mermaid',
     [
-      require.resolve("@easyops-cn/docusaurus-search-local"),
-      /** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
+      require.resolve('@easyops-cn/docusaurus-search-local'),
       {
-        // ... Your options.
-        // `hashed` is recommended as long-term-cache of index file is possible.
         hashed: true,
-
-        // For Docs using Chinese, it is recomended to set:
-        language: ["en", "ja"],
-
-        // Exclude translated files from search
+        language: ['en', 'ja'],
         ignoreFiles: [/Translated/],
-
-        // If you're using `noIndex: true`, set `forceIgnoreNoIndex` to enable local index:
         forceIgnoreNoIndex: true,
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
       },
     ],
   ],

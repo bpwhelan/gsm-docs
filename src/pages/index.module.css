@@ -1,23 +1,482 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5.25rem 0 4.5rem;
+  border-bottom: 1px solid var(--gsm-border-subtle);
+}
+
+.heroGlow {
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 960px;
+  height: 520px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(122, 162, 255, 0.22) 0%,
+    rgba(108, 194, 139, 0.1) 42%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='light'] .heroGlow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(37, 99, 235, 0.14) 0%,
+    rgba(16, 185, 129, 0.08) 44%,
+    transparent 72%
+  );
+}
+
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--gsm-border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gsm-border-subtle) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 10%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 10%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--ifm-color-primary);
+  background: var(--gsm-accent-glow);
+  border: 1px solid rgba(122, 162, 255, 0.32);
+  margin-bottom: 1.5rem;
+}
+
+.heroTitle {
+  font-family: var(--ifm-heading-font-family);
+  font-size: clamp(2.45rem, 5.2vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+}
+
+.heroGradient {
+  display: inline-block;
+  background: linear-gradient(110deg, var(--ifm-color-primary) 0%, var(--gsm-accent-emerald) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroSubtitle {
+  font-size: clamp(1.04rem, 1.8vw, 1.2rem);
+  line-height: 1.68;
+  color: var(--gsm-text-muted);
+  max-width: 68ch;
+  margin: 0 auto 2rem;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.primaryBtn,
+.secondaryBtn,
+.ghostBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: 10px;
+  font-weight: 650;
+  font-size: 0.96rem;
+  text-decoration: none !important;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.primaryBtn {
+  background: var(--ifm-color-primary);
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+}
+
+[data-theme='dark'] .primaryBtn {
+  color: #0b1020 !important;
+  box-shadow: 0 6px 24px rgba(122, 162, 255, 0.26);
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.secondaryBtn {
+  background: var(--gsm-surface-1);
+  color: var(--ifm-heading-color) !important;
+  border: 1px solid var(--gsm-border-strong);
+}
+
+.secondaryBtn:hover {
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-2px);
+}
+
+.ghostBtn {
+  background: transparent;
+  color: var(--gsm-text-muted) !important;
+  border: 1px solid transparent;
+}
+
+.ghostBtn:hover {
+  color: var(--ifm-heading-color) !important;
+  background: var(--gsm-surface-1);
+  border-color: var(--gsm-border-subtle);
+}
+
+.platformRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.platformLabel {
+  font-size: 0.85rem;
+  color: var(--gsm-text-muted);
+  margin-right: 0.25rem;
+}
+
+.platformPill {
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--gsm-surface-1);
+  color: var(--ifm-font-color-base) !important;
+  border: 1px solid var(--gsm-border-subtle);
+  text-decoration: none !important;
+  transition: border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.platformPill:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary) !important;
+  transform: translateY(-1px);
+}
+
+/* ---------- Hero App Window Showcase ---------- */
+
+.showcaseWrap {
+  position: relative;
+  z-index: 1;
+  margin-top: 3.25rem;
+}
+
+.showcaseWindow {
+  max-width: 1020px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--gsm-border-strong);
+  background: #141720;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(122, 162, 255, 0.14);
+}
+
+.showcaseImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.sectionAlt {
+  background: var(--gsm-surface-1);
+  border-top: 1px solid var(--gsm-border-subtle);
+  border-bottom: 1px solid var(--gsm-border-subtle);
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.6rem;
+}
+
+.sectionTitle {
+  font-family: var(--ifm-heading-font-family);
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.sectionLead {
+  font-size: 1.03rem;
+  color: var(--gsm-text-muted);
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* ---------- Workflow Grid ---------- */
+
+.workflowGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 996px) {
+  .workflowGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.buttons {
+@media (max-width: 600px) {
+  .workflowGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.workflowCard {
+  padding: 1.45rem;
+  border-radius: 14px;
+  border: 1px solid var(--gsm-border-subtle);
+  background: var(--gsm-surface-1);
+}
+
+.stepNum {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  background: var(--gsm-accent-glow);
+  display: inline-flex;
+  padding: 0.22rem 0.58rem;
+  border-radius: 8px;
+  margin-bottom: 0.9rem;
+}
+
+.cardHeading {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.05rem;
+  font-weight: 750;
+  margin-bottom: 0.45rem;
+}
+
+.cardBody {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--gsm-text-muted);
+}
+
+/* ---------- Feature Bento Grid ---------- */
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 996px) {
+  .bentoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.featureCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--gsm-border-subtle);
+  background: var(--gsm-surface-0);
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--gsm-card-shadow-hover);
+}
+
+.featureIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--gsm-accent-glow);
+  color: var(--ifm-color-primary);
+  margin-bottom: 1rem;
+}
+
+.featureTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.06rem;
+  font-weight: 750;
+  margin-bottom: 0.5rem;
+}
+
+.featureArrow {
+  color: var(--gsm-text-muted);
+  transition: transform 160ms ease, color 160ms ease;
+  flex-shrink: 0;
+}
+
+.featureCard:hover .featureArrow {
+  transform: translateX(3px);
+  color: var(--ifm-color-primary);
+}
+
+/* ---------- Bottom CTA + Legacy Cards ---------- */
+
+.bottomGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 820px) {
+  .bottomGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ctaCard,
+.legacyCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  padding: 1.65rem;
+  border-radius: 14px;
+  border: 1px solid var(--gsm-border-subtle);
+  background: var(--gsm-surface-1);
+}
+
+.ctaCard {
+  border-color: rgba(122, 162, 255, 0.3);
+}
+
+.ctaIcon,
+.legacyIcon {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ctaIcon {
+  background: var(--gsm-accent-glow);
+  color: var(--ifm-color-primary);
+}
+
+.legacyIcon {
+  background: rgba(229, 178, 67, 0.14);
+  color: var(--gsm-accent-gold);
+}
+
+.ctaTitle {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.12rem;
+  font-weight: 750;
+  margin-bottom: 0.4rem;
+}
+
+.ctaText {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--gsm-text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.legacyLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.ctaLink,
+.ctaLinkMuted {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none !important;
+}
+
+.ctaLink {
+  color: var(--ifm-color-primary);
+}
+
+.ctaLinkMuted {
+  color: var(--gsm-text-muted);
+}
+
+.ctaLink:hover,
+.ctaLinkMuted:hover {
+  text-decoration: underline !important;
 }

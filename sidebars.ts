@@ -1,58 +1,92 @@
-import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
 
-/**
- * Creating a sidebar enables you to:
- - create an ordered group of docs
- - render a sidebar for each doc of that group
- - provide next/previous navigation
-
- The sidebars can be generated from the filesystem, or explicitly defined here.
-
- Create as many sidebars as you want.
- */
 const sidebars: SidebarsConfig = {
   tutorialSidebar: [
-    'overview',
     {
       type: 'category',
-      label: 'Getting Started',
+      label: 'Start Here',
       collapsed: false,
       items: [
-        'getting-started/index',
-        'getting-started/yomitan-anki',
-        'getting-started/windows',
-        'getting-started/linux',
-        'getting-started/macos',
-        'getting-started/deck'
+        'welcome',
+        'start-here/quick-start',
+        {
+          type: 'category',
+          label: 'Install by Platform',
+          collapsed: false,
+          items: [
+            'start-here/install/windows',
+            'start-here/install/linux',
+            'start-here/install/macos',
+            'start-here/install/steam-deck',
+          ],
+        },
+        'start-here/anki-and-dictionaries',
       ],
     },
     {
       type: 'category',
-      label: 'Features',
+      label: 'Getting Text From Games',
       collapsed: false,
       items: [
-        'features/anki-enhancement',
-        'features/ocr',
-        'features/overlay',
-        'features/overlay-gamepad',
-        'features/longplay',
-        'features/ai-features',
-        'features/autolauncher',
-        'features/game-pausing',
+        'getting-text/choosing-a-method',
+        'getting-text/game-capture',
+        'getting-text/ocr',
+        'getting-text/text-hooking',
+        'getting-text/speech-recognition',
+        'getting-text/text-processing',
       ],
     },
     {
       type: 'category',
-      label: 'Guides',
+      label: 'Reading, Lookups & Mining',
+      collapsed: false,
       items: [
-        'guides/custom-name-dictionary',
+        'reading-and-mining/reading-and-text-feed',
+        'reading-and-mining/overlay',
+        'reading-and-mining/overlay-gamepad',
+        'reading-and-mining/anki-enhancement',
+        'reading-and-mining/ai-features',
+        'reading-and-mining/custom-dictionaries',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Automation & Extras',
+      collapsed: true,
+      items: [
+        'automation/game-automation',
+        'automation/game-pausing',
+        'automation/longplay',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Stats, Library & Sync',
+      collapsed: true,
+      items: [
+        'stats-and-sync/stats-and-library',
+        'stats-and-sync/sync-and-imports',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'How-To Guides',
+      collapsed: true,
+      items: [
         'guides/mining-hard-subbed-content',
         'guides/incomplete-sentences',
-        'guides/plugins'
+        'guides/migrating-from-legacy',
       ],
     },
-    'troubleshooting',
-    'settings',
+    {
+      type: 'category',
+      label: 'Help & Reference',
+      collapsed: false,
+      items: [
+        'help/troubleshooting',
+        'help/settings-reference',
+      ],
+    },
   ],
 };
 

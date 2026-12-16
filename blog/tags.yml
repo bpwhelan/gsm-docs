@@ -1,9 +1,9 @@
 announcement:
   label: Announcement
   permalink: /announcement
-  description: Announcement tag description
+  description: Major GameSentenceMiner releases and project updates
 
 documentation:
   label: Documentation
   permalink: /documentation
-  description: Documentation tag description
+  description: Updates and improvements to the GameSentenceMiner guides
