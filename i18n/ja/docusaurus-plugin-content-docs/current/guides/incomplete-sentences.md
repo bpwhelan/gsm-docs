@@ -23,7 +23,7 @@ description: GSM でカードを作成する際、Yomitan が「。」「？」�
 2. **プロファイル（Profile）→ プロファイルを設定…（Configure Profiles…）** に進み、**追加（Add）** をクリックして `GSM` という名前を付けます。
 3. **外部ブラウザー版 Yomitan** で GSM のブラウザー版テキストフィードを使っている場合は、`GSM` プロファイルに **条件（Condition）** を追加します。
    - 種類（Type）：**URL** → **正規表現に一致（Matches RegExp）**
-   - 値（Value）：`^http://(localhost|127\.0\.0\.1):7275/texthooker(?:[/?#]|$)`
+   - 値（Value）：`^http://(localhost|127\.0\.0\.1):7275/textfeed(?:[/?#]|$)`
    *（注：GSM のデフォルトポートは旧版の `55000` から **`7275`** に変更されています。）*
 4. Yomitan 設定画面の上部にある **編集中のプロファイル（Editing Profile）** を **`GSM`** に切り替えます。
 

@@ -19,7 +19,7 @@
 
   --ifm-background-color: #ffffff;
   --ifm-background-surface-color: #f8fafc;
-  --ifm-navbar-background-color: rgba(255, 255, 255, 0.84);
+  --ifm-navbar-background-color: rgba(255, 255, 255, 0.94);
   --ifm-footer-background-color: #0f131b;
 
   --gsm-surface-0: #ffffff;
@@ -57,7 +57,7 @@
 
   --ifm-background-color: #0e1117;
   --ifm-background-surface-color: #151922;
-  --ifm-navbar-background-color: rgba(14, 17, 23, 0.82);
+  --ifm-navbar-background-color: rgba(14, 17, 23, 0.94);
   --ifm-footer-background-color: #0a0c10;
 
   --ifm-font-color-base: #e6ebf5;
@@ -299,23 +299,70 @@ kbd {
 
 /* ---------- Inline Code & Code Blocks ---------- */
 
-code {
+:not(pre) > code {
   border: 1px solid var(--gsm-border-subtle);
   background: var(--gsm-surface-1);
-  padding: 0.1rem 0.35rem;
+  padding: 0.12rem 0.38rem;
   border-radius: 5px;
 }
 
-pre code {
-  border: none;
-  background: transparent;
-  padding: 0;
-}
-
 .theme-code-block {
-  border: 1px solid var(--gsm-border-subtle);
+  border: 1px solid var(--gsm-border-strong);
   border-radius: 10px;
   box-shadow: var(--gsm-card-shadow);
+  margin: 1.15rem 0 1.45rem;
+  overflow: hidden;
+}
+
+.theme-code-block pre {
+  margin: 0;
+}
+
+.theme-code-block pre code {
+  border: none;
+  background: transparent;
+  padding: 0.9rem 3.5rem 0.9rem 1.1rem !important;
+  line-height: 1.55;
+}
+
+.theme-code-block [class*='buttonGroup'] {
+  top: 0.5rem;
+  right: 0.55rem;
+}
+
+/* ---------- Mermaid Diagrams ---------- */
+
+.docusaurus-mermaid-container {
+  margin: 1.75rem 0;
+  padding: 1.5rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--gsm-border-subtle);
+  background: var(--gsm-surface-1);
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.docusaurus-mermaid-container svg {
+  max-width: 100%;
+  height: auto !important;
+}
+
+.docusaurus-mermaid-container svg foreignObject {
+  overflow: visible;
+}
+
+.docusaurus-mermaid-container .nodeLabel,
+.docusaurus-mermaid-container .edgeLabel {
+  line-height: 1.35 !important;
+  font-family: var(--ifm-font-family-base) !important;
+  font-size: 13.5px !important;
+}
+
+.docusaurus-mermaid-container .edgeLabel p,
+.docusaurus-mermaid-container .nodeLabel p {
+  margin: 0 !important;
+  line-height: 1.35 !important;
 }
 
 /* ---------- Modern Admonitions ---------- */

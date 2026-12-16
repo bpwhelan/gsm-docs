@@ -204,50 +204,13 @@
 .showcaseWindow {
   max-width: 1020px;
   margin: 0 auto;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--gsm-border-strong);
   background: #141720;
   box-shadow:
     0 24px 70px rgba(0, 0, 0, 0.42),
     0 0 0 1px rgba(122, 162, 255, 0.14);
-}
-
-.windowChrome {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.65rem 1rem;
-  background: #1b202c;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.dotRed,
-.dotYellow,
-.dotGreen {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-}
-
-.dotRed {
-  background: #ef6b6b;
-}
-
-.dotYellow {
-  background: #e5b243;
-}
-
-.dotGreen {
-  background: #6cc28b;
-}
-
-.windowTitle {
-  margin-left: 0.55rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #98a4bc;
-  font-family: var(--ifm-font-family-monospace);
 }
 
 .showcaseImg {

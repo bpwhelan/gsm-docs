@@ -57,7 +57,7 @@ description: Rust / Tauri 製の現行 GameSentenceMiner デスクトップア�
 
 ## アップグレード後のチェックリスト
 
-1. **旧ブックマークの更新**：`http://localhost:55000/texthooker`（または `/overview`）を **`http://127.0.0.1:7275/texthooker`** に変更してください（外部ブラウザー版 Yomitan のプロファイル条件 URL も `55000` から `7275` へ更新してください）。
+1. **旧ブックマークの更新**：`http://localhost:55000/texthooker`（または `/overview`）を **`http://127.0.0.1:7275/textfeed`** に変更してください（外部ブラウザー版 Yomitan のプロファイル条件 URL も `55000/texthooker` から `7275/textfeed` へ更新してください）。
 2. **内蔵の Texthook / Agent タブを試す**：これまで外部の Textractor や Agent を使っていた場合は、フック自動検出とプロファイル保存に対応した GSM 内蔵の **Texthook / Agent** タブをお試しください。
 3. **Anki ノート設定の確認**：**Lapis**、**Kiku**、**Senren** を試したい場合は、**設定 → マイニング → Anki → 一般 → 推奨 Anki カードを設定** を実行してください。既存のフィールド割り当てをそのまま使い続ける場合は、自動的に引き継がれます。
 4. **旧 Python フォルダーの整理**：残っている旧 `python_venv` フォルダーは GSM によって自動的に退役マークが付きます。問題なく動作することを確認できたら、旧 `python_venv` フォルダーを削除して数 GB 分のディスク容量を解放できます。

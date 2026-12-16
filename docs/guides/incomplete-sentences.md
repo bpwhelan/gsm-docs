@@ -23,7 +23,7 @@ Making a separate profile ensures this setting only applies to GSM (so normal we
 2. Scroll to **Profile → Configure Profiles…** and click **Add** (name it `GSM`).
 3. If you're using **External Browser Yomitan** with GSM's browser Text Feed, add a **Condition** to the `GSM` profile:
    - Type: **URL** → **Matches RegExp**
-   - Value: `^http://(localhost|127\.0\.0\.1):7275/texthooker(?:[/?#]|$)`
+   - Value: `^http://(localhost|127\.0\.0\.1):7275/textfeed(?:[/?#]|$)`
    *(Note: GSM's default port is **`7275`**, updated from legacy `55000`.)*
 4. Switch your **Editing Profile** at the top of Yomitan Settings to **`GSM`**.
 

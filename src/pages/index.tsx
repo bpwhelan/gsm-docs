@@ -54,7 +54,7 @@ function HeroSection() {
 
           <p className={styles.heroSubtitle}>
             <Translate id="homepage.hero.subtitle">
-              GameSentenceMiner captures dialogue straight from your games via text hooks, built-in OCR, or speech recognition — lets you look up words in-game, and automatically adds voice audio, screenshots, and translations to your Anki cards.
+              Capture dialogue via text hooks, built-in OCR, or speech recognition — look up words in-game, and automatically attach voice audio, screenshots, and translations to your Anki cards.
             </Translate>
           </p>
 
@@ -99,12 +99,6 @@ function HeroSection() {
 
         <div className={styles.showcaseWrap}>
           <div className={styles.showcaseWindow}>
-            <div className={styles.windowChrome}>
-              <span className={styles.dotRed} />
-              <span className={styles.dotYellow} />
-              <span className={styles.dotGreen} />
-              <span className={styles.windowTitle}>GameSentenceMiner — Home &amp; Live Reading Feed</span>
-            </div>
             <img
               src={homeScreenshot}
               alt="GameSentenceMiner desktop app showing the live reading feed, game switcher, and status bar"
@@ -124,7 +118,7 @@ function WorkflowSection() {
       title: translate({ id: 'homepage.workflow.step1.title', message: 'Play any game' }),
       desc: translate({
         id: 'homepage.workflow.step1.desc',
-        message: 'Visual novels, RPGs, console games via capture card, or Steam Deck — pick your window once and play normally.',
+        message: 'Visual novels, RPGs, capture cards, or Steam Deck — pick your window once and play.',
       }),
     },
     {
@@ -132,7 +126,7 @@ function WorkflowSection() {
       title: translate({ id: 'homepage.workflow.step2.title', message: 'Capture dialogue automatically' }),
       desc: translate({
         id: 'homepage.workflow.step2.desc',
-        message: 'Use built-in LunaHook, Textractor, or Agent when hookable — or offline ScreenAI, OneOCR, MeikiOCR, VOCR, and Google Lens when not.',
+        message: 'Built-in LunaHook, Textractor, or Agent for hookable games — offline ScreenAI, OneOCR, MeikiOCR, VOCR, or Lens for everything else.',
       }),
     },
     {
@@ -140,7 +134,7 @@ function WorkflowSection() {
       title: translate({ id: 'homepage.workflow.step3.title', message: 'Look up words without alt-tabbing' }),
       desc: translate({
         id: 'homepage.workflow.step3.desc',
-        message: 'Hover with your mouse or navigate with a gamepad using built-in Yomitan, OwOtan, Hachidori, and Jiten Reader right over the game.',
+        message: 'Hover or use a gamepad with built-in Yomitan, OwOtan, Hachidori, and Jiten Reader directly over the game.',
       }),
     },
     {
@@ -148,7 +142,7 @@ function WorkflowSection() {
       title: translate({ id: 'homepage.workflow.step4.title', message: 'Mine rich Anki cards & track stats' }),
       desc: translate({
         id: 'homepage.workflow.step4.desc',
-        message: 'One click creates a card — GSM automatically trims the exact voice line, grabs a screenshot or animated AVIF, and logs your reading progress.',
+        message: 'Create a card and GSM automatically trims the voice line, grabs a screenshot or animated AVIF, and logs your stats.',
       }),
     },
   ];

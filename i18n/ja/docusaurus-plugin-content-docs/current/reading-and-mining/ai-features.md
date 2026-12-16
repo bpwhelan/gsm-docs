@@ -2,44 +2,44 @@
 title: AI 翻訳＆文章解説
 sidebar_label: AI 機能
 slug: /features/ai-features
-description: Gemini、Groq、OpenAI、OpenRouter、Ollama、LM Studio、DeepL を設定し、文脈を踏まえた翻訳や文法解説、カスタムプロンプトを活用できます。
+description: Gemini・Groq・OpenAI・OpenRouter・Ollama・LM Studio・DeepL で文脈翻訳・文法解説・カスタムプロンプトを設定。
 ---
 
 # AI 翻訳＆文章解説
 
-スラングの多いセリフや難しい文法表現、文脈が分かりにくい一文に詰まってしまったことはありませんか？GSM はクラウドやローカルの AI モデルと直接連携し、直近 10 行の会話ログとキャラクター情報を踏まえた**文脈対応の翻訳**や、インタラクティブな **AI ヘルプ / 文章解説**を、ホームの読書ペイン、テキストフィード、オーバーレイ、Anki カード上でそのまま提供します。
+クラウド／ローカル AI で、直近 10 行＋キャラ情報を踏まえた**文脈翻訳**と **AI ヘルプ / 文章解説**をホーム読書ペイン・テキストフィード・オーバーレイ・Anki で利用できます。
 
 <ImageFrame
   src="/img/desktop/ai-ja.png"
   alt="プロバイダー選択、モデル選択、予備モデルが表示されている GSM マイニング設定の AI・翻訳パネル"
-  caption="設定 → マイニング → AI・翻訳で、好みのクラウドまたはローカル AI プロバイダーを構成できます。"
+  caption="設定 → マイニング → AI・翻訳で AI プロバイダーを構成。"
   badge="AI・翻訳"
 />
 
 :::info[「翻訳を Anki に追加」と手動翻訳・AI ヘルプの違い]
-**設定 → マイニング → AI・翻訳**にある**翻訳を Anki に追加**（`ai.enabled`）の切り替えは、新しい Anki カードを作成するたびに AI 翻訳を自動生成して書き込むかどうか**だけ**を制御します。
+**設定 → マイニング → AI・翻訳**の**翻訳を Anki に追加**（`ai.enabled`）は新規 Anki カードへの自動書き込み**のみ**を制御します。
 
-**翻訳を Anki に追加**を **OFF** にしたままでも、必要なときだけいつでも**翻訳**（オーバーレイでは <KeyCombo keys="Alt+T" />、テキストフィードでは翻訳ボタン）や **AI ヘルプ / 解説**を利用できます。
+**OFF** でも、**翻訳**（オーバーレイ <KeyCombo keys="Alt+T" />／テキストフィード）と **AI ヘルプ / 解説**を都度利用できます。
 :::
 
 ---
 
 ## 対応プロバイダー
 
-予算・プライバシー・PC スペックに合わせて、**設定 → マイニング → AI・翻訳 → 一般**からプロバイダーを選択できます。
+**設定 → マイニング → AI・翻訳 → 一般**：
 
-| プロバイダー | 料金 / 枠 | デフォルトモデル | AI ヘルプ / 解説対応？ | おすすめの用途 |
+| プロバイダー | 料金 / 枠 | デフォルトモデル | AI ヘルプ | 用途 |
 |---|---|---|---|---|
-| **Gemini** *（既定）* | 無料枠あり（地域制限あり）または従量課金 API | `gemini-3.5-flash-lite` *（予備：`gemma-4-31b-it`）* | はい | 高速で手頃な日常翻訳＆解説。ゲーム作品向けのセーフティ緩和設定も内蔵。 |
-| **Groq** | 無料枠あり＋高速な有料枠 | `openai/gpt-oss-120b` *（予備：`openai/gpt-oss-20b`。`llama-3.3-70b-versatile` や `llama-4-scout` も利用可）* | はい | 超低遅延での高速レスポンス。 |
-| **OpenAI / OpenRouter / カスタム** | 従量課金 API *（ChatGPT Plus とは別契約）* | カスタム / GPT モデル | はい | OpenAI 公式（`https://api.openai.com/v1`）、**OpenRouter**（`https://openrouter.ai/api/v1` で Claude や DeepSeek などを使用）、任意の OpenAI 互換エンドポイントに対応。**Reasoning Effort**（`none`〜`max`）の調整機能付き。 |
-| **Ollama** *（ローカル）* | **完全無料＆プライベート**（自分の PC 上で実行） | `llama3`（pull 済みの任意モデル） | はい | 性能の良い GPU をお持ちのオフライン派向け（`http://localhost:11434`、API キー不要）。 |
-| **LM Studio** *（ローカル）* | **完全無料＆プライベート** | LM Studio で読み込み済みの任意モデル | はい | ローカルの GGUF / MLX モデルを手軽に GUI 管理したい方向け（`http://localhost:1234/v1`）。 |
-| **DeepL** | 無料 API 枠（月 50 万文字）または Pro API | DeepL Translator API | **いいえ** *（翻訳専用）* | LLM の前置きがない、すっきりした直訳寄りの機械翻訳。**DeepL API** キーが必要（通常の DeepL 翻訳サブスクリプションとは別物です）。 |
+| **Gemini** *（既定）* | 無料枠（地域制限）／従量 API | `gemini-3.5-flash-lite` *（予備：`gemma-4-31b-it`）* | はい | 高速・手頃。ゲーム向けセーフティ緩和内蔵。 |
+| **Groq** | 無料枠＋高速有料 | `openai/gpt-oss-120b` *（予備：`openai/gpt-oss-20b`、`llama-3.3-70b-versatile`・`llama-4-scout` 可）* | はい | 超低遅延。 |
+| **OpenAI / OpenRouter / カスタム** | 従量 API *（ChatGPT Plus 別）* | カスタム / GPT | はい | OpenAI（`https://api.openai.com/v1`）、**OpenRouter**（`https://openrouter.ai/api/v1` で Claude・DeepSeek 等）、互換 API。**Reasoning Effort**（`none`〜`max`）。 |
+| **Ollama** *（ローカル）* | **無料＆プライベート** | `llama3`（任意） | はい | GPU オフライン（`http://localhost:11434`、キー不要）。 |
+| **LM Studio** *（ローカル）* | **無料＆プライベート** | 読込済み任意モデル | はい | GGUF / MLX の GUI（`http://localhost:1234/v1`）。 |
+| **DeepL** | 無料 API（月 50 万字）／Pro API | DeepL Translator API | **いいえ** *（翻訳専用）* | 直訳寄り機械翻訳。**DeepL API** キー必須（通常サブスク不可）。 |
 
 ### 自動予備モデル（レート制限のストレスゼロ）
 
-すべての LLM プロバイダーに**予備モデル**（Backup Model）欄があります。メインモデルがレート制限や一時的な障害に遭遇しても、GSM が自動的に予備モデルで再試行するため、ゲームプレイを邪魔しません。
+全 LLM に**予備モデル**を設定でき、レート制限・障害時に自動で再試行します。
 
 ---
 
@@ -48,44 +48,42 @@ description: Gemini、Groq、OpenAI、OpenRouter、Ollama、LM Studio、DeepL �
 <Tabs>
 <TabItem value="gemini" label="Gemini（推奨）" default>
 
-1. [Google AI Studio](https://aistudio.google.com/apikey) を開き、API キーを作成します。
-2. GSM で **設定 → マイニング → AI・翻訳 → 一般**を開きます。
-3. **プロバイダー**を **Gemini** に設定し、API キーを貼り付けます。
-4. デフォルトモデル（`gemini-3.5-flash-lite`）と予備モデル（`gemma-4-31b-it`）をそのまま使うか、**モデルを更新**（Refresh models）をクリックして別のモデルを選びます（全カタログを表示したい場合は *Show other API models* をオンにします）。
+1. [Google AI Studio](https://aistudio.google.com/apikey) でキー作成。
+2. **設定 → マイニング → AI・翻訳 → 一般**で **Gemini** を選び貼り付け。
+3. `gemini-3.5-flash-lite`＋予備 `gemma-4-31b-it`、または**モデルを更新**（*Show other API models* で全一覧）。
 
 </TabItem>
 
 <TabItem value="groq" label="Groq">
 
-1. [console.groq.com/keys](https://console.groq.com/keys) で無料 API キーを作成します。
-2. **プロバイダー**を **Groq** に設定し、キーを貼り付けます。
-3. `openai/gpt-oss-120b`、`llama-3.3-70b-versatile`、または `meta-llama/llama-4-scout-17b-16e-instruct` を選びます（予備モデルには軽快な `openai/gpt-oss-20b` がおすすめです）。
+1. [console.groq.com/keys](https://console.groq.com/keys) で無料キー作成。
+2. **プロバイダー**を **Groq** にして貼り付け。
+3. `openai/gpt-oss-120b`、`llama-3.3-70b-versatile`、`meta-llama/llama-4-scout-17b-16e-instruct` 等（予備：`openai/gpt-oss-20b`）。
 
 </TabItem>
 
 <TabItem value="openai" label="OpenAI / OpenRouter">
 
-1. [platform.openai.com](https://platform.openai.com/) *（注意：API の課金は ChatGPT サブスクリプションとは別です）* または [openrouter.ai/keys](https://openrouter.ai/keys) で API キーを作成します。
-2. **プロバイダー**を **OpenAI** に設定します。
-3. **ベース URL** を設定します。
+1. [platform.openai.com](https://platform.openai.com/) *（ChatGPT サブスク別課金）* または [openrouter.ai/keys](https://openrouter.ai/keys) でキー作成。
+2. **OpenAI** を選び**ベース URL** を設定：
    - OpenAI：`https://api.openai.com/v1`
    - OpenRouter：`https://openrouter.ai/api/v1`
-4. API キーを入力し、使用するモデル ID を選択または入力します。推論モデルを使う場合は **Reasoning Effort** を調整してください（ゲーム中の翻訳では低い設定ほど高速です）。
+3. キーとモデル ID を入力、**Reasoning Effort** 調整（低いほど高速）。
 
 </TabItem>
 
 <TabItem value="local" label="Ollama / LM Studio（オフライン）">
 
-- **Ollama**：[Ollama](https://ollama.com/) をインストールしてモデルを取得し（例：`ollama pull qwen3:8b` や `gemma3:12b`）、GSM のプロバイダーを **Ollama**、URL を `http://localhost:11434` のままにしてモデルを選びます。*（ヒント：3D ゲームと VRAM を奪い合わないよう、モデルサイズは無理のない大きさに抑えましょう。）*
-- **LM Studio**：[LM Studio](https://lmstudio.ai/) をインストールしてモデルを読み込み、ローカルサーバー（`http://localhost:1234`）を起動してから、GSM のプロバイダーを **LM Studio**（既定 URL `http://localhost:1234/v1`）に設定します。
+- **Ollama**：[Ollama](https://ollama.com/) で取得（`ollama pull qwen3:8b`、`gemma3:12b`）、**Ollama**・`http://localhost:11434` で選択。*（3D ゲームとの VRAM 競合に注意。）*
+- **LM Studio**：[LM Studio](https://lmstudio.ai/) で読込後ローカルサーバー（`http://localhost:1234`）起動、**LM Studio**（`http://localhost:1234/v1`）を設定。
 
 </TabItem>
 
 <TabItem value="deepl" label="DeepL（翻訳専用）">
 
-1. [deepl.com/pro-api](https://www.deepl.com/pro-api) で **DeepL API Free** または **API Pro** アカウントに登録します *（通常の Web 版 DeepL Pro サブスクリプションでは動作しません）*。
-2. **プロバイダー**を **DeepL** に設定して API キーを貼り付け、**翻訳先言語（Target Language）**（例：`EN-US` や `EN-GB`）を指定します。
-3. DeepL は翻訳専用のため、**AI ヘルプ / 解説**を使うには LLM プロバイダーを選ぶ必要があります。
+1. [deepl.com/pro-api](https://www.deepl.com/pro-api) で **DeepL API Free** / **API Pro** 登録 *（Web 版 Pro 不可）*。
+2. **DeepL** を選びキーと**翻訳先言語（Target Language）**（`EN-US`・`EN-GB`）を設定。
+3. 翻訳専用。**AI ヘルプ / 解説**には LLM が必要。
 
 </TabItem>
 </Tabs>
@@ -94,47 +92,45 @@ description: Gemini、Groq、OpenAI、OpenRouter、Ollama、LM Studio、DeepL �
 
 ## AI ヘルプ（解説）＆画面上翻訳
 
-Anki カードに翻訳を書き込むだけでなく、ゲームを読みながらその場で AI に助けを求めることができます。
-
-- **AI ヘルプ / 解説** *（テキストフィード、ホームの読書ペイン、オーバーレイ解説 / コントローラーのクイックアクション）*：任意の行の AI ヘルプボタンから、6 種類のモードで的確な解説を取得できます。
-  - **Sentence（文章）** — 文全体の意味を詳しく分解・解説
-  - **Grammar（文法）** — 文法パターンや活用を説明
-  - **Vocabulary（語彙）** — 重要な単語や表現をピックアップして解説
-  - **Nuance（ニュアンス）** — 口調・丁寧さ・言外の意味を説明
-  - **Context（文脈）** — そのシーンで何が起きているかを要約
-  - **Ask a question（自由質問）** — そのセリフについて好きな質問を直接入力可能
-- **ゲーム内オーバーレイ翻訳（<KeyCombo keys="Alt+T" />）**：画面に表示されているセリフブロックを、ゲーム画面上のその場でスッキリ翻訳表示します。
+- **AI ヘルプ / 解説** *（テキストフィード、ホーム読書ペイン、オーバーレイ / コントローラー）* — 6 モード：
+  - **Sentence（文章）** — 文全体の分解
+  - **Grammar（文法）** — 文法・活用
+  - **Vocabulary（語彙）** — 重要語句・表現
+  - **Nuance（ニュアンス）** — 口調・丁寧さ・含意
+  - **Context（文脈）** — シーン要約
+  - **Ask a question（自由質問）** — 自由入力
+- **ゲーム内オーバーレイ翻訳（<KeyCombo keys="Alt+T" />）**：画面上のセリフをその場翻訳。
 
 ---
 
 ## プロンプトプリセット＆カスタムプロンプトビルダー
 
-**設定 → マイニング → AI・翻訳 → プロンプト**で、GSM が AI に送る指示を自由に調整できます。
+**設定 → マイニング → AI・翻訳 → プロンプト**：
 
-- **内蔵プロンプトプリセット**：`Translation`（翻訳）、`Sentence breakdown`（文の分解）、`Grammar`（文法）、`Vocabulary`（語彙）、`Nuance`（ニュアンス）、`Scene summary`（シーン要約）から選ぶだけ。プロンプト作成の知識は不要です。
-- **選択中のプリセットをカスタムプロンプトにコピー**：任意のプリセットをベースにして、自分好みに表現を微調整できます。
-- **プロンプトをプレビュー**：サンプルの会話文脈を使って、GSM が実際に送信するプロンプト全文を **API 通信なし**でローカル確認できます。
-- **会話の文脈（Dialogue Context、既定 `10` 行）**：誰が話しているか、代名詞が何を指すかを AI が把握できるよう、直近のセリフを何行渡すかを指定します（`0` でオフ。トークン消費を抑えるため、長時間のセッションでは `-1` の使用は避けてください）。
-- **キャラクター情報（Character Context）**：ゲームライブラリで Jiten / VNDB / AniList にゲームをリンクしている場合、**キャラクター概要を自動生成する**を有効にすると、名前・性別・関係性をまとめたコンパクトなキャラクター表が AI に渡され、人称代名詞の誤訳が大幅に減ります。
+- **内蔵プリセット**：`Translation`、`Sentence breakdown`、`Grammar`、`Vocabulary`、`Nuance`、`Scene summary`。
+- **選択中のプリセットをカスタムプロンプトにコピー**：複製して編集。
+- **プロンプトをプレビュー**：サンプル文脈付きで **API 通信なし**確認。
+- **会話の文脈（Dialogue Context、既定 `10` 行）**：話者・代名詞把握用の直近行数（`0`＝オフ、トークン節約のため `-1` 非推奨）。
+- **キャラクター情報（Character Context）**：Jiten / VNDB / AniList リンク時、**キャラクター概要を自動生成する**で名前・性別・関係性を渡し人称誤訳を防止。
 
 ### 完全なカスタムプロンプトのプレースホルダー
 
-対話型の**プロンプトテンプレートビルダー**で**完全なカスタムプロンプト**を書く場合、以下のプレースホルダーを挿入できます（**`{sentence}` は必須**です）。
+**プロンプトテンプレートビルダー**で利用可（**`{sentence}` 必須**）：
 
-| プレースホルダー | GSM が置き換える内容 |
+| プレースホルダー | 置換内容 |
 |---|---|
-| `{sentence}` *（必須）* | 翻訳または解説の対象となる現在のセリフ |
-| `{dialogue_context}` | 直前の会話ログ |
-| `{game_title}` | プレイ中のゲームタイトル |
-| `{character_context}` | リンクされたゲームのキャラクター一覧 / 概要（利用可能な場合） |
-| `{prompt_to_use}` | 選択中の指示 / タスクプロンプト |
-| `{native_language}` | 設定されている母語 |
+| `{sentence}` *（必須）* | 対象セリフ |
+| `{dialogue_context}` | 直前ログ |
+| `{game_title}` | ゲームタイトル |
+| `{character_context}` | キャラクター一覧 / 概要 |
+| `{prompt_to_use}` | 選択中タスクプロンプト |
+| `{native_language}` | 母語設定 |
 
 ---
 
 ## クイックトラブルシューティング
 
-- **回答が文の途中で途切れる？** AI 設定の**最大出力トークン数**（Max Output Tokens）を増やしてください（低遅延化のため、Gemini は翻訳時の出力上限が短めに設定されています）。
-- **DeepL で「requires an LLM provider（LLM プロバイダーが必要）」と表示される？** DeepL は直接翻訳のみ対応しています。**AI ヘルプ / 解説**を使うには、Gemini、Groq、OpenAI / OpenRouter、Ollama、または LM Studio に切り替えてください。
-- **プロンプトを保存できない？** `完全なカスタムプロンプト`を使用している場合は、テンプレート内のどこかに `{sentence}` が含まれているか確認してください。
-- **同じセリフの 2 回目の翻訳が一瞬で返ってくるのはなぜ？** GSM は最大 10,000 件の翻訳結果をメモリにキャッシュしているため、同じ行を再確認しても API トークンを消費しません（AI ヘルプはキャッシュを使わず常に新しい回答を生成します）。
+- **回答が途切れる？** **最大出力トークン数**（Max Output Tokens）を増加（Gemini は低遅延のため翻訳時短め）。
+- **DeepL で「requires an LLM provider」？** 翻訳専用のため、**AI ヘルプ / 解説**は Gemini・Groq・OpenAI / OpenRouter・Ollama・LM Studio を使用。
+- **保存できない？** `完全なカスタムプロンプト`に `{sentence}` を含める。
+- **2 回目が瞬時に返る？** 最大 10,000 件キャッシュでトークン消費ゼロ（AI ヘルプはキャッシュ不使用）。

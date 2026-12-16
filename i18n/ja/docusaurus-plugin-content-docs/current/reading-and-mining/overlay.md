@@ -2,17 +2,17 @@
 title: ゲーム内オーバーレイ
 sidebar_label: ゲーム内オーバーレイ
 slug: /features/overlay
-description: ゲーム画面の上で直接 Yomitan・OwOtan・Hachidori を使って辞書検索。自動ふりがな、中国語ピンイン、Jiten Reader のハイライト、VN Guide HUD、Magpie にも対応しています。
+description: ゲーム上で Yomitan・OwOtan・Hachidori 検索。ふりがな、ピンイン、Jiten Reader、VN Guide HUD、Magpie 対応。
 ---
 
 # ゲーム内オーバーレイ
 
-**ゲーム内オーバーレイ**は、クリックを透過する透明な辞書レイヤーをゲーム画面の真上に重ねて表示する機能です。ブラウザーへ Alt+Tab で切り替えたりサブモニターを見たりする必要はなく、ゲーム画面上の単語に直接カーソルを合わせる（またはコントローラーで移動する）だけで、意味の確認・ふりがなやピンインの表示・Anki カードの作成までゲームから離れずに完結できます。
+ゲーム画面上にクリック透過の辞書レイヤーを重ね、Alt+Tab 不要でホバー／コントローラーから辞書検索・ふりがな/ピンイン表示・Anki マイニングを行えます。
 
 <ImageFrame
   src="/img/features/overlay/overlay-demo.jpg"
   alt="日本語のゲームテキストの真上に Yomitan の辞書ポップアップを重ねて表示している透明な GSM オーバーレイ"
-  caption="ゲーム画面上のテキストにカーソルを合わせるだけで、ゲームを離れずに辞書検索と Anki カード作成ができます。"
+  caption="画面上で直接ホバー検索と Anki マイニング。"
   badge="ゲーム内オーバーレイ"
 />
 
@@ -20,13 +20,13 @@ description: ゲーム画面の上で直接 Yomitan・OwOtan・Hachidori を使�
   placeholder
   title="ゲーム内オーバーレイツアー：クイック設定・ふりがな・辞書検索"
   duration="約75秒"
-  description="ホームからオーバーレイを起動し、「常時利用可能」と「長押しで検索（Push-to-Show）」の切り替え、日本語ふりがな・Jiten ハイライトの有効化、ゲーム画面上での直接マイニングまでを実演します。"
+  description="起動、常時利用可能 vs 長押し検索、ふりがな・Jiten ハイライト、直接マイニングの実演。"
   targetPath="static/media/tutorials/overlay-tour.mp4"
   shots={[
-    "ホーム画面からオーバーレイをオンにして「オーバーレイ設定」を開く。",
-    "クイックセットアップのモード（「常時利用可能」「長押しで検索」「オンデマンド切替」）を選ぶ。",
-    "画面上の単語にカーソルを合わせて辞書ポップアップを表示し、カードをマイニングする。",
-    "ゲーム画面上で自動ふりがな（Alt+F）とオーバーレイ翻訳（Alt+T）をリアルタイムに切り替える。"
+    "ホームでオーバーレイを有効化し設定を開く。",
+    "クイックセットアップモードを選ぶ。",
+    "単語ホバーで検索・カード作成。",
+    "ふりがな（Alt+F）・翻訳（Alt+T）を切替。"
   ]}
 />
 
@@ -34,51 +34,49 @@ description: ゲーム画面の上で直接 Yomitan・OwOtan・Hachidori を使�
 
 ## オーバーレイの起動と設定
 
-1. GSM の**ホーム**タブ左サイドバーにある**オーバーレイ**カードで、**オーバーレイ**のスイッチをオンにします。
-   - ゲームの起動に合わせて自動でオーバーレイを出したい場合は**ゲームに合わせて開く・閉じる**、常に待機させておきたい場合は**起動時に実行**にチェックを入れます。
-2. ホームカードの**オーバーレイ設定**をクリックします（オーバーレイ動作中であれば <KeyCombo keys="Alt+Shift+S" /> でも開けます）。
+1. **ホーム**左サイドバーで**オーバーレイ**をオン。
+   - **ゲームに合わせて開く・閉じる**で自動起動、**起動時に実行**で常時待機。
+2. **オーバーレイ設定**をクリック（起動中は <KeyCombo keys="Alt+Shift+S" />）。
 
 <ImageFrame
   src="/img/desktop/overlay-overview.png"
   alt="クイックセットアップモード、プリセット、操作トグル、キャプチャソースが表示された GSM のオーバーレイ設定ホーム画面"
-  caption="オーバーレイ設定にはワンクリックのクイックセットアップモード、見た目プリセット、全設定の即時検索が用意されています。"
+  caption="クイックセットアップ、プリセット、即時検索。"
   badge="オーバーレイ設定"
 />
 
 ### 操作モードの選択（クイックセットアップ）
 
-プレイしているゲームのジャンルに合わせて、好みの操作スタイルを選べます。
-
-| モード | 操作感 | 向いているゲーム |
+| モード | 動作 | 向いているゲーム |
 |---|---|---|
-| **常時利用可能**（Always available） | マウスカーソルが表示されている間、オーバーレイが常にゲームの上で待機します。 | ビジュアルノベル、ターン制 RPG、ポイント＆クリック系ゲーム。 |
-| **長押しで検索**（Push-to-Show・Hold） | キー（Windows では `Shift` など）を押し続けている間だけオーバーレイを表示してスキャンし、離すとすぐゲーム操作に戻ります。 | アクションゲーム、3D RPG、プレイ中は画面をすっきり保ちたいゲーム。 |
-| **オンデマンド切替**（Push-to-Show・Toggle） | ショートカット（Linux／トグルモードのデフォルトは <KeyCombo keys="Shift+Space" />）を 1 回押すと表示・画面固定、もう一度押すと非表示になります。 | カットシーン、排他フルスクリーンゲーム、Wayland 環境。 |
+| **常時利用可能**（Always available） | カーソル表示中、常に待機。 | ノベル、ターン制 RPG、ポイント＆クリック。 |
+| **長押しで検索**（Push-to-Show・Hold） | キー（Windows `Shift` 等）長押し中のみ表示・スキャン。 | アクション、3D RPG。 |
+| **オンデマンド切替**（Push-to-Show・Toggle） | ショートカット（Linux／トグル既定 <KeyCombo keys="Shift+Space" />）で表示/固定・非表示。 | カットシーン、排他フルスクリーン、Wayland。 |
 
-- **オーバーレイテキストをクリック透過（<KeyCombo keys="Alt+Shift+C" />）**：ホバーによる辞書検索を有効にしたまま、マウスクリックをテキストボックス越しにゲームへ通してセリフを進められます。
-- **オーバーレイ背後のゲーム画面を固定（Freeze Game Frame Behind Overlay）**：オーバーレイを呼び出すと最小化したり画面がちらついたりする**排他フルスクリーン**ゲームをプレイしている場合は、操作設定で **Freeze Game Frame Behind Overlay** をオンにしてください。オーバーレイ背後に現在のゲームフレームを静止画として保持するため、画面が消えることなく落ち着いて辞書を引けます。
+- **クリック透過（<KeyCombo keys="Alt+Shift+C" />）**：ホバー検索を保ちつつクリックをゲームへ通します。
+- **Freeze Game Frame Behind Overlay**：操作設定で有効化すると画面を背後に固定し、排他フルスクリーンの最小化・ちらつきを防ぎます。
 
 ---
 
 ## 内蔵辞書リーダーと Jiten Reader
 
-オーバーレイでは、**ホームリーダーペイン**と共通の辞書リーダーおよび辞書ライブラリを使用します（**設定 → デスクトップ → 辞書**）。
+**ホームリーダーペイン**とリーダー・辞書を共有（**設定 → デスクトップ → 辞書**）：
 
-- **Yomitan**（デフォルト） — 同梱のフル機能 Yomitan 拡張機能（いつでも <KeyCombo keys="Alt+Shift+Y" /> で設定を開けます）。
-- **OwOtan** — `hoshidicts` を採用した高速な WASM 版 Yomitan フォーク。
-- **Hachidori** — 軽量・超高速な日本語向け WASM 辞書リーダー。
+- **Yomitan**（既定） — 同梱 Yomitan（設定：<KeyCombo keys="Alt+Shift+Y" />）。
+- **OwOtan** — `hoshidicts` 採用 WASM 版 Yomitan フォーク。
+- **Hachidori** — 軽量・高速な日本語 WASM リーダー。
 
 ### Jiten Reader 連携
 
-[Jiten.moe](https://jiten.moe/) をお使いの場合は、オーバーレイ設定で **Jiten Reader** を有効にして **JitenAPI キー**を貼り付けてください。
+[Jiten.moe](https://jiten.moe/) はオーバーレイ設定で **Jiten Reader** を有効化し **JitenAPI キー**を入力：
 
-- **SRS 単語ハイライト**：Jiten の語彙ステータス（新規・学習中・既知・ブラックリスト）に応じて、画面上の単語を自動で色分けします。
-- **ポップアップ評価ボタン**：Yomitan や Hachidori のポップアップ上部に **Blacklist / Never Forget / Again / Hard / Good / Easy** の評価ボタンが追加され、マウス**または**コントローラー（`LT`/`RT` ＋ 右スティック）からそのまま評価できます。
+- **SRS 単語ハイライト**：Jiten 状態（新規・学習中・既知・ブラックリスト）別に色分け。
+- **ポップアップ評価ボタン**：Yomitan / Hachidori 上部に **Blacklist / Never Forget / Again / Hard / Good / Easy**（マウス／`LT`/`RT`＋右スティック対応）。
 
 <ImageFrame
   src="/img/features/hachidori/dictionary-lookup.png"
   alt="辞書の定義の上に Jiten Reader の評価ボタンが表示されたゲーム内辞書ポップアップ"
-  caption="Jiten Reader を有効にすると、辞書ポップアップの真上に SRS 評価ボタンが重ねて表示されます。"
+  caption="辞書ポップアップ上の Jiten Reader SRS 評価ボタン。"
   width="640px"
 />
 
@@ -86,47 +84,47 @@ description: ゲーム画面の上で直接 Yomitan・OwOtan・Hachidori を使�
 
 ## 自動ふりがな・中国語ピンイン
 
-**オーバーレイ設定 → Reading & display** で**ふりがな／ピンイン表示**を有効にできます（<KeyCombo keys="Alt+F" /> でいつでもオン・オフ可能）。
+**オーバーレイ設定 → Reading & display** で**ふりがな／ピンイン表示**を有効化（<KeyCombo keys="Alt+F" />）：
 
-- **日本語ふりがな**：デフォルトでは GSM 内蔵の **Sudachi** 形態素解析器（ゲームごとのキャラクター名自動認識にも対応）で生成します。必要に応じて Yomitan Bridge、Yomitan API、JitenAPI、JPDB API へ切り替えることもできます。
-- **中国語ピンイン**：ローカルで自動付与でき、オプションで**5 声調の色分け**にも対応しています。
-- **スマート単語フィルタリング**：すでに知っている単語までふりがなだらけになるのを避けたい場合は、Jiten Reader・JitenAPI・JPDB API と連携し、*未知・学習中のみ*、*新規・復習期限のみ*、*新規のみ*、*ハイライト済みのみ*に絞ってふりがなを表示できます。
-- フォントサイズ、色、縁取りの太さ、縦位置オフセット、起動時非表示、自動非表示タイマーまで細かく調整できます。
+- **日本語ふりがな**：既定は内蔵 **Sudachi**（ゲーム別キャラ名認識対応）。Yomitan Bridge・Yomitan API・JitenAPI・JPDB API も可。
+- **中国語ピンイン**：ローカル付与、**5 声調色分け**対応。
+- **スマート単語フィルタリング**：Jiten Reader・JitenAPI・JPDB API 連携時、*未知・学習中*／*新規・復習期限*／*新規のみ*／*ハイライト済み*に限定可。
+- フォントサイズ・色・縁取り・縦オフセット・起動時非表示・自動非表示を調整可。
 
 ---
 
 ## オーバーレイのキャプチャと OCR 設定
 
-**テキストフック**使用時、オーバーレイは取得したセリフをすっきりした**フローティングテキストボックス**に表示します（<KeyCombo keys="Alt+Shift+H" /> で切り替え）。一方で**ゲーム画面上の実際の文字の真上に辞書を重ねたい**場合、オーバーレイは独自の高速キャプチャ＆OCR パイプラインを使用します（**オーバーレイ設定 → Capture & OCR**）。
+**テキストフック**は**フローティングテキストボックス**（<KeyCombo keys="Alt+Shift+H" />）に表示。**画面文字への直接重ね合わせ**は **オーバーレイ設定 → Capture & OCR**：
 
 <ImageFrame
   src="/img/desktop/overlay-capture.png"
   alt="OCR エンジンの選択、エリア設定、スキャンオプションが表示された GSM のオーバーレイ Capture & OCR 設定画面"
-  caption="オーバーレイ用 OCR エンジン、キャプチャ対象モニター、拡大率、オーバーレイ専用 OCR エリアを設定できます。"
+  caption="OCR エンジン、対象モニター、拡大率、専用エリア設定。"
   badge="キャプチャ & OCR"
 />
 
-- **Windows GPU キャプチャ**：常駐型の Windows Graphics Capture（約 4 ms/フレーム、30 秒間アイドルで自動終了）を使用し、必要に応じて OBS へ自動フォールバックします。
-- **オーバーレイ OCR エンジン**：**OneOCR**（Windows のデフォルト）、**ScreenAI**、**Google Lens**、**MeikiOCR**（Small / Large）、**VOCR**（Small / Normal / Large）、**MIDA + VOCR**、および **VOCR + Google Lens**（ローカルでの軽量な行検出と高速な Google Lens 呼び出しの組み合わせ）から選べます。
-- **OCR 結果の再利用 vs. 補助スキャン**：メインの OCR タブの結果をそのまま再利用する（追加の OCR 負荷ゼロ）か、フックされたテキストを全画面オーバーレイスキャンで補完するかを選べます。
-- **オーバーレイ領域セレクター**：メインの OCR タブの枠を変更せず、オーバーレイ専用の対象範囲（`Only Include Area`）や除外範囲を編集できます。
-- **適応型 OCR リトライ**（実験的）：セリフが表示される周囲に余白付きの領域を学習してローカル再試行を高速化しつつ、数秒ごとに画面全体を更新します。
+- **Windows GPU キャプチャ**：常駐 Windows Graphics Capture（約 4 ms/フレーム、30 秒アイドルで終了）、OBS 自動フォールバック。
+- **オーバーレイ OCR エンジン**：**OneOCR**（Windows 既定）、**ScreenAI**、**Google Lens**、**MeikiOCR**（Small / Large）、**VOCR**（Small / Normal / Large）、**MIDA + VOCR**、**VOCR + Google Lens**（ローカル行検出＋Google Lens）。
+- **OCR 結果の再利用 vs. 補助スキャン**：メイン OCR 結果再利用（追加負荷ゼロ）か、全画面補助スキャンを選択。
+- **オーバーレイ領域セレクター**：メイン OCR 枠を変えず専用範囲（`Only Include Area`／除外）を編集。
+- **適応型 OCR リトライ**（実験的）：セリフ枠を学習して高速再試行し、数秒ごとに全画面更新。
 
 :::warning[「スキャンした行をログに追加」（`inject_scanned_lines`）はオンにしないでください]
-オーバーレイからカードをマイニングするために *Add Scanned Lines to Log* を有効にする必要は**ありません**。オーバーレイマイニングはデフォルトで動作しており、この設定をオンにすると余計な OCR スキャン結果でテキストフィードや読書統計があふれてしまいます。
+マイニングに *Add Scanned Lines to Log* は**不要**です。有効にすると余計な OCR 結果でテキストフィードや統計があふれます。
 :::
 
 ---
 
 ## その他の内蔵 HUD ウィジェット
 
-**オーバーレイ設定 → Widgets & tools** には便利な追加機能も揃っています。
+**オーバーレイ設定 → Widgets & tools**：
 
-- **オーバーレイ翻訳（<KeyCombo keys="Alt+T" />）**：設定済みの [AI プロバイダー](/docs/features/ai-features)を使って画面上のテキストブロックをその場で翻訳します。難しい文章やメニューの意味をさっと確認したいときに便利です。
-- **読書進捗＆ポモドーロウィジェット**：画面の隅に控えめなライブ統計／日別目標チップと、任意のポモドーロタイマーを表示します。
-- **VN Guide HUD**：kanjieater 氏の VN-Guide（またはローカルの攻略ガイドフォルダー）をオーバーレイ内に直接組み込み、ゲームごとの選択肢自動検出と自動進行に対応します。
-- **カスタムページオーバーレイ（<KeyCombo keys="Alt+Shift+U" />）**：任意のローカルページや Web リファレンスをオーバーレイ内にピン留めできます。
-- **オーバーレイプロファイル**：用途別のレイアウト（例：*ビジュアルノベル用*、*アクション RPG 用*、*ソファでコントローラー用*）を保存し、GSM のプロファイルやゲームに紐付けられます。
+- **オーバーレイ翻訳（<KeyCombo keys="Alt+T" />）**：[AI プロバイダー](/docs/features/ai-features)で画面テキストをその場翻訳。
+- **読書進捗＆ポモドーロウィジェット**：画面隅のライブ統計／日別目標とポモドーロタイマー。
+- **VN Guide HUD**：kanjieater 氏の VN-Guide（またはローカル攻略フォルダー）で選択肢検出・自動進行。
+- **カスタムページオーバーレイ（<KeyCombo keys="Alt+Shift+U" />）**：ローカル／Web ページをピン留め。
+- **オーバーレイプロファイル**：用途別レイアウト（*ビジュアルノベル*・*アクション RPG*・*ソファでコントローラー*）をプロファイル／ゲームに紐付け。
 
 ---
 
@@ -149,16 +147,16 @@ description: ゲーム画面の上で直接 Yomitan・OwOtan・Hachidori を使�
 
 ## Magpie アップスケーリング互換性（Windows）
 
-古い 720p や 4:3 のビジュアルノベルを **Magpie**（**Magpie v0.12.1** で動作確認済み）で拡大表示してプレイしていますか？
+720p / 4:3 ノベル向けの **Magpie**（**Magpie v0.12.1** 確認済み）対応：
 
-- GSM のオーバーレイは Magpie の拡大を自動検出し、**フォーカスを奪うことなく**拡大後のウィンドウの上にきれいに重なり、カーソル位置も拡大後の座標へ自動変換するため、普段どおり自然にホバー検索が使えます。
-- Anki のスクリーンショットやリプレイも Magpie のくっきり拡大された映像で撮りたい場合は、**設定 → デスクトップ → キャプチャ / OBS**で**選択したゲームを Magpie で拡大している間は拡大後の映像をキャプチャする**を有効にしてください（詳しくは [OBS vs. ネイティブキャプチャ](/docs/getting-text/game-capture#magpie-upscaling--remote-capture)を参照）。
+- 拡大を自動検出し、**フォーカスを奪わず**重なり、カーソル座標を自動補正。
+- 拡大映像でスクショ・リプレイを撮るには **設定 → デスクトップ → キャプチャ / OBS**の**選択したゲームを Magpie で拡大している間は拡大後の映像をキャプチャする**を有効化（[OBS vs. ネイティブキャプチャ](/docs/getting-text/game-capture#magpie-upscaling--remote-capture)）。
 
 ---
 
 ## よくあるトラブルと対処法
 
-- **Yomitan のポップアップ内をクリックできない**：Yomitan 設定（<KeyCombo keys="Alt+Shift+Y" />）を開き、**Allow Scanning Popup Content**（ポップアップ内のスキャンを許可）が **OFF** になっていることを確認してください。
-- **オーバーレイの文字位置がゲーム画面のテキストと少しずれる**：**ホーム → オーバーレイ → 位置調整**（Calibrate）を開くか、オーバーレイ設定の **Text Offset** を調整してください。特に拡大スケーリングを設定したモニターや Windows 以外の環境で効果的です。
-- **Wayland のフルスクリーンゲームでオーバーレイが隠れてしまう（Linux）**：**`libgtk-layer-shell0` / `gtk-layer-shell`** がインストールされているか確認してください（[Linux へのインストール](/docs/getting-started/linux)を参照）。
-- **排他フルスクリーンゲームでカーソルを合わせると最小化してしまう**：ゲーム側で**ボーダーレスウィンドウ**（仮想フルスクリーン）が選べる場合は切り替えるか、**Freeze Game Frame Behind Overlay** と **Push-to-Show** を有効にしてください。
+- **Yomitan 内をクリックできない**：Yomitan 設定（<KeyCombo keys="Alt+Shift+Y" />）で **Allow Scanning Popup Content** を **OFF**。
+- **文字位置がずれる**：**ホーム → オーバーレイ → 位置調整**（Calibrate）または **Text Offset** で調整（拡大モニター／非 Windows）。
+- **Wayland フルスクリーンで隠れる（Linux）**：**`libgtk-layer-shell0` / `gtk-layer-shell`** を確認（[Linux へのインストール](/docs/getting-started/linux)）。
+- **排他フルスクリーンで最小化**：**ボーダーレスウィンドウ**へ切替、または **Freeze Game Frame Behind Overlay**＋**Push-to-Show** を有効化。

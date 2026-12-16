@@ -2,46 +2,46 @@
 title: Welcome to GameSentenceMiner
 sidebar_label: Welcome
 slug: /overview
-description: Plain-English introduction to GameSentenceMiner — what it does, how the pieces fit together, and where to begin.
+description: Overview of GameSentenceMiner — what it does, how it works, and where to start.
 ---
 
 # Welcome to GameSentenceMiner
 
-**GameSentenceMiner (GSM)** turns any video game into a comfortable language-learning tool. It sits quietly between your game and Anki so you can look up words on the fly, turn sentences into flashcards with exact voice audio and screenshots, and track your immersion progress — without constantly alt-tabbing or manually recording clips.
+**GameSentenceMiner (GSM)** sits between your game and Anki for in-game word lookups, voiced flashcards with screenshots, and immersion tracking — no alt-tabbing or manual clip recording.
 
-If you used older versions of GSM, you will notice a huge change: **GSM is now a self-contained native desktop app.** There is no Python environment to install, no terminal setup, and most of the tools you used to juggle separately (OCR, text hookers, popup dictionaries, and a reading feed) are now built right in.
+**GSM is now a self-contained native desktop app.** No Python environment or terminal setup: OCR, text hookers, popup dictionaries, and a reading feed are built in.
 
 <ImageFrame
   src="/img/desktop/home-en.png"
-  alt="GameSentenceMiner Home screen showing the live reading feed, game switcher, overlay controls, and connection status bar"
-  caption="GSM's Home workspace keeps your live dialogue feed, game launcher, overlay toggle, and connection indicators in one window."
+  alt="GameSentenceMiner Home screen with reading feed, game switcher, overlay controls, and status bar"
+  caption="Home keeps your live reading feed, game launcher, overlay toggle, and status bar in one window."
   badge="Desktop App"
 />
 
 ## How GSM Works (The 30-Second Version)
 
-You do not need to memorize technical details to use GSM. Every session follows the same simple loop:
+Every session follows one loop:
 
 ```mermaid
 flowchart LR
-    A["🎮 Your Game"] --> B["📝 Capture Dialogue\n(Text Hook, OCR, or Speech)"]
-    B --> C["🔍 Look Up Words\n(In-Game Overlay or Home Feed)"]
-    C --> D["🗂️ Create Anki Card\n(Yomitan, OwOtan, Hachidori, or JL)"]
-    D --> E["✨ GSM Auto-Enhances\n(Voice Audio + Screenshot + AI)"]
-    B --> F["📊 Immersion Stats\n(Chars, Speed, Kanji, Goals)"]
+    A["Your Game"] --> B["Capture Dialogue\nHook · OCR · Speech"]
+    B --> C["Look Up Words\nOverlay · Home Feed"]
+    C --> D["Create Anki Card\nYomitan · OwOtan · Hachidori"]
+    D --> E["Auto-Enhanced Card\nAudio · Screenshot · AI"]
+    B --> F["Immersion Stats\nSpeed · Kanji · Goals"]
 ```
 
-1. **You play your game** normally while GSM records a rolling video and audio replay buffer in the background (using OBS Studio or GSM's experimental built-in Native Capture).
-2. **Dialogue flows into GSM** automatically — either straight from game memory using built-in text hookers, by reading the screen with built-in offline OCR, or even from spoken audio via Windows Speech Recognition.
-3. **You look up unknown words** right over the game using the transparent In-Game Overlay (with mouse or controller), or in GSM's built-in Home Reading Pane.
-4. **When you mine a word to Anki**, GSM notices the new card, trims the exact spoken voice line from the replay buffer using Voice Activity Detection, grabs a screenshot (or animated AVIF), optionally adds an AI translation, and updates the card automatically.
+1. **Play normally** while GSM records a rolling video/audio replay buffer (OBS Studio or experimental built-in Native Capture).
+2. **Capture dialogue** via built-in text hookers (game memory), built-in offline OCR (screen), or Windows Speech Recognition (spoken audio).
+3. **Look up words** over the game via the transparent In-Game Overlay (mouse or controller), or in GSM's Home Reading Pane.
+4. **Mine to Anki** — GSM detects the new card, trims the voice line with Voice Activity Detection, grabs a screenshot (or animated AVIF), optionally adds an AI translation, and updates the card.
 
 <VideoTutorial
   title="GameSentenceMiner in Action (Game Mining)"
   src="/img/game_example.mp4"
   autoPlay
   loop
-  caption="Real-time OCR, in-game dictionary lookup, and automatic Anki card enhancement with audio and screenshot."
+  caption="Real-time OCR, in-game lookup, and automatic audio/screenshot Anki card enhancement."
 />
 
 ## What's Built Right Into GSM?
@@ -49,37 +49,37 @@ flowchart LR
 <CardGrid columns={2}>
   <NavCard
     title="Automatic Anki Cards"
-    description="Voice trimming with FireRedVAD & Silero, static or animated AVIF screenshots, immediate or after-session review, and Repeat Encounters."
+    description="FireRedVAD & Silero voice trimming, static/animated AVIF screenshots, immediate or after-session review, and Repeat Encounters."
     to="/docs/features/anki-enhancement"
     icon="zap"
   />
   <NavCard
     title="Built-In OCR & Text Hooking"
-    description="Offline ScreenAI, OneOCR, MeikiOCR, and VOCR alongside built-in LunaHook, Textractor, and Agent with automatic HookFinder."
+    description="Offline ScreenAI, OneOCR, MeikiOCR, and VOCR; built-in LunaHook, Textractor, Agent, and automatic HookFinder."
     to="/docs/getting-text/choosing-a-method"
     icon="scan"
   />
   <NavCard
     title="In-Game Overlay & Gamepad Mode"
-    description="Yomitan, OwOtan, and Hachidori popups right over your game, Jiten Reader highlighting, auto-furigana/pinyin, and full controller navigation."
+    description="Yomitan, OwOtan, and Hachidori popups, Jiten Reader highlighting, auto-furigana/pinyin, and full controller navigation."
     to="/docs/features/overlay"
     icon="layers"
   />
   <NavCard
     title="AI Translations & Explanations"
-    description="Use Gemini, Groq, OpenAI, OpenRouter, Ollama, LM Studio, or DeepL for translations and on-demand grammar & nuance breakdowns."
+    description="Gemini, Groq, OpenAI, OpenRouter, Ollama, LM Studio, or DeepL translations and on-demand grammar & nuance breakdowns."
     to="/docs/features/ai-features"
     icon="bot"
   />
   <NavCard
     title="Stats, Library & Sync"
-    description="Desktop & web dashboards, 24 Kanji Grids, daily goals, game metadata from Jiten/VNDB/AniList/IGDB, plus Kechimochi & Tadoku sync."
+    description="Desktop & web dashboards, 24 Kanji Grids, daily goals, Jiten/VNDB/AniList/IGDB metadata, and Kechimochi/Tadoku sync."
     to="/docs/features/stats-and-library"
     icon="sparkles"
   />
   <NavCard
     title="Zero-Click Automation"
-    description="Automatic scene switching, per-game OCR & overlay auto-start, Game Launcher (Steam/Yuzu/Locale Emulator), and experimental Game Pausing."
+    description="Auto scene switching, per-game OCR & overlay auto-start, Game Launcher (Steam/Yuzu/Locale Emulator), and experimental Game Pausing."
     to="/docs/features/autolauncher"
     icon="sliders"
   />
@@ -87,42 +87,42 @@ flowchart LR
 
 ## Do I Need Everything on Day One?
 
-**No!** Many learners start with just reading + dictionary lookups (no Anki at all), or with just OCR + Anki cards (no AI or stats sync). You can turn features on as you want them:
+**No.** Start with reading + lookups or OCR + Anki, and enable other features anytime:
 
-| What you want to do | Minimum you need |
+| Goal | Minimum needed |
 |---|---|
-| **Just read games with popup dictionaries** | GSM + a game (no Anki, no API keys) |
-| **Mine Anki cards with audio & screenshots** | GSM + Anki (with AnkiConnect) + a game |
-| **Add AI translations & sentence breakdowns** | Add a free or paid API key (Gemini, Groq, OpenAI, or local Ollama/LM Studio) |
-| **Track reading speed, Kanji & goals** | Built in automatically — nothing extra to install |
+| **Read with popup dictionaries** | GSM + game (no Anki or API keys) |
+| **Mine voiced cards with screenshots** | GSM + Anki (AnkiConnect) + game |
+| **AI translations & breakdowns** | Free or paid API key (Gemini, Groq, OpenAI, or local Ollama/LM Studio) |
+| **Reading speed, Kanji & goals** | Built in — nothing extra to install |
 
 ## Platform Support at a Glance
 
-| Platform | Support Level | Key Notes |
+| Platform | Support | Key Notes |
 |---|---|---|
-| **Windows (x64)** | Full support (Recommended) | Auto-downloads FFmpeg, OneOCR, and portable OBS. Supports every feature including Speech Recognition and Game Background Hooks. |
-| **Linux (x64)** | Full desktop + Wine/Proton hooking | AppImage or `.deb`. Install FFmpeg separately. Supports Native Capture (X11/Wayland/PipeWire), OBS, OCR, Overlay, and Wine/Proton text hooking. |
-| **Steam Deck** | Desktop Mode, Gaming Mode, or Remote | Run natively in Desktop Mode, capture in Gaming Mode via Native Capture (Gamescope), or connect to a desktop PC with GSM Remote / streaming. |
-| **macOS (14.0+ Sonoma)** | Reading, OCR, Overlay, Mining & Stats | Apple Silicon & Intel `.dmg`. Install FFmpeg via Homebrew. Text Hooking and Speech Recognition tabs are not available on macOS. |
+| **Windows (x64)** | Full (Recommended) | Auto-downloads FFmpeg, OneOCR, portable OBS. All features, including Speech Recognition and Game Background Hooks. |
+| **Linux (x64)** | Full desktop + Wine/Proton hooking | AppImage or `.deb`; install FFmpeg separately. Native Capture (X11/Wayland/PipeWire), OBS, OCR, Overlay, Wine/Proton hooking. |
+| **Steam Deck** | Desktop, Gaming Mode, or PC Streaming | Native Desktop Mode, Gaming Mode Native Capture (Gamescope), or PC streaming; GSM Remote (not released yet). |
+| **macOS (14.0+ Sonoma)** | Reading, OCR, Overlay, Mining & Stats | Apple Silicon & Intel `.dmg`; FFmpeg via Homebrew. No Text Hooking or Speech Recognition tabs. |
 
 ## Where Should I Go Next?
 
 <CardGrid columns={2}>
   <NavCard
     title="Quick Start & Your First Card"
-    description="Install GSM, walk through the 6-step Setup Wizard, and mine your first fully voiced card in about 10 minutes."
+    description="Install GSM, complete the 6-step Setup Wizard, and mine your first voiced card in ~10 minutes."
     to="/docs/getting-started"
     icon="download"
     badge="Start Here"
   />
   <NavCard
     title="Migrating From Older GSM?"
-    description="Coming from the older Python/Electron version or looking for legacy docs? See what changed and where everything moved."
+    description="Upgrading from the Python/Electron version or need legacy docs? See what changed and where features moved."
     to="/docs/guides/plugins"
     icon="refresh"
   />
 </CardGrid>
 
 :::tip[Need help from real humans?]
-Join the [GameSentenceMiner Discord](https://discord.gg/yP8Qse6bb8) for friendly help, game-specific setup tips, and release updates. You can also check [Troubleshooting & FAQ](/docs/troubleshooting) for verified fixes to common issues.
+Join the [GameSentenceMiner Discord](https://discord.gg/yP8Qse6bb8) for help, game-specific tips, and release updates, or check [Troubleshooting & FAQ](/docs/troubleshooting) for verified fixes.
 :::

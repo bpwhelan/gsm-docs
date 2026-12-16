@@ -57,7 +57,7 @@ Nearly everything people used `plugins.py` for is now built natively into GSM �
 
 ## Checklist After Upgrading
 
-1. **Update old browser bookmarks**: Change `http://localhost:55000/texthooker` (or `/overview`) to **`http://127.0.0.1:7275/texthooker`** (and update any external Yomitan profile URL rule from `55000` to `7275`).
+1. **Update old browser bookmarks**: Change `http://localhost:55000/texthooker` (or `/overview`) to **`http://127.0.0.1:7275/textfeed`** (and update any external Yomitan profile URL rule from `55000/texthooker` to `7275/textfeed`).
 2. **Try the built-in Texthook / Agent tab**: If you previously ran external Textractor or Agent, try switching to GSM's built-in **Texthook / Agent** tab for automatic hook discovery and profile saving.
 3. **Check your Anki note mapping**: If you want to try **Lapis**, **Kiku**, or **Senren**, run **Settings → Mining → Anki → General → Set up recommended Anki cards** — otherwise your existing field mappings carry over automatically!
 4. **Old Python folder cleanup**: GSM automatically marks any leftover `python_venv` folder as retired; once you confirm everything works smoothly, you can safely delete the old `python_venv` directory to reclaim a few gigabytes of disk space.

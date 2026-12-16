@@ -291,6 +291,20 @@ const config: Config = {
     },
     mermaid: {
       theme: { light: 'neutral', dark: 'dark' },
+      options: {
+        flowchart: {
+          htmlLabels: false,
+          useMaxWidth: true,
+          padding: 18,
+          nodeSpacing: 45,
+          rankSpacing: 52,
+          curve: 'basis',
+        },
+        themeVariables: {
+          fontFamily: 'Inter, Noto Sans JP, system-ui, sans-serif',
+          fontSize: '14px',
+        },
+      },
     },
   } satisfies Preset.ThemeConfig,
 
