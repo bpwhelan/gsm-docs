@@ -1,0 +1,132 @@
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.75rem 0;
+}
+
+.frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--gsm-border-strong);
+  background: var(--gsm-surface-1);
+  box-shadow: var(--gsm-card-shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.zoomable {
+  cursor: zoom-in;
+}
+
+.zoomable:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--gsm-card-shadow-hover);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+}
+
+.captionBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.52rem;
+  margin-right: 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--gsm-accent-glow);
+  color: var(--ifm-color-primary);
+  border: 1px solid rgba(122, 162, 255, 0.28);
+  vertical-align: 1px;
+}
+
+.zoomHint {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(14, 17, 23, 0.76);
+  color: #e6ebf5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  pointer-events: none;
+}
+
+.zoomable:hover .zoomHint,
+.zoomable:focus-visible .zoomHint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.caption {
+  margin-top: 0.65rem;
+  font-size: 0.875rem;
+  color: var(--gsm-text-muted);
+  text-align: center;
+  max-width: 68ch;
+}
+
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(8, 10, 15, 0.88);
+  backdrop-filter: blur(10px);
+  cursor: zoom-out;
+}
+
+.lightboxClose {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(20, 24, 34, 0.85);
+  color: #f4f7fc;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms ease;
+}
+
+.lightboxClose:hover {
+  background: rgba(122, 162, 255, 0.25);
+}
+
+.lightboxImage {
+  max-width: min(94vw, 1500px);
+  max-height: 82vh;
+  border-radius: 10px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  cursor: default;
+}
+
+.lightboxCaption {
+  margin-top: 0.9rem;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  text-align: center;
+  max-width: 72ch;
+}

@@ -1,12 +1,12 @@
----
+﻿---
 slug: docs-first-update
 title: Mac and Linux Getting Started Guides + Docs Reorganization
 authors: [beangate]
 tags: [announcement, documentation]
 ---
 
-Starting to get the ball rolling on updating the documentation site! Today I've added Getting Started guides for both **macOS** and **Linux** platforms, so no matter what OS you're on, you can find tailored installation instructions. Let me know if you run into any issues following the guides!
+Getting Started guides for **macOS** and **Linux** are now live, along with a reorganized documentation structure.
 
-<!-- truncate -->
+{/* truncate */}
 
-Starting to get the ball rolling on updating the documentation site! Today I've added Getting Started guides for both **macOS** and **Linux** platforms, so no matter what OS you're on, you can find tailored installation instructions. Let me know if you run into any issues following the guides!
+No matter which operating system you game on, you can now follow tailored setup instructions for Windows, macOS, Linux, and Steam Deck. Let us know on Discord if you run into any issues following the guides.

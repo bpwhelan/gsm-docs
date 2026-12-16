@@ -1,122 +1,64 @@
+﻿---
+title: Mining Hard-Subbed Videos & Streams
+sidebar_label: Mining Hard-Subbed Content
+slug: /guides/mining-hard-subbed-content
+description: Mine Anki cards with audio and screenshots from YouTube, Twitch, anime streams, or local video files that have burned-in subtitles.
 ---
-title: Mining Hard-Subbed Content
-sidebar_label: Hard-Subbed Content
-sidebar_position: 2
+
+# Mining Hard-Subbed Videos & Streams
+
+Watching a Japanese YouTube video with burned-in captions, a Twitch playthrough, or a hard-subbed drama where you can't download an `.srt` file? You can use GSM's **OCR + Replay Buffer** to mine hard-subbed video just like a video game!
+
+<ImageFrame
+  src="/img/guides/hard-subbed-content.png"
+  alt="Example of a YouTube video with burned-in Japanese hard subtitles"
+  caption="Hard-subbed videos, variety shows, and streams can be mined cleanly using GSM's OCR."
+/>
+
 ---
 
-import Admonition from '@theme/Admonition';
+## Step 1: Capture Your Browser or Video Player
 
-## Overview
+<Steps>
 
-![Hard-Subbed Mining Example](/img/guides/hard-subbed-content.png)
+### Open your video window
 
-How to mine this?
+Open the video in a browser (Chrome, Edge, Brave, Firefox) or a local media player like **mpv** or **VLC**. Keep the window visible (not minimized).
 
-GSM can be used to mine from anime, movies, or any video content with hard-coded subtitles (hard subs). This is particularly useful when:
-
-- You're learning a language with limited gaming content (e.g., Vietnamese, Thai, Indonesian)
-- You want to mine from streaming sites with embedded subtitles
-- You're watching fansub releases with burned-in subtitles
-
-Example:
-
-While not as seamless as mining from games, this workflow allows you to capture both audio and screenshots from video content with hard subs.
-
-:::note
-This guide focuses on hard-subbed content. If you're mining from anime with soft subs (external subtitle files), I recommend tools like asbplayer.
+:::warning[Black screen on Netflix, Crunchyroll, or DRM streams?]
+Browsers protect DRM video inside GPU hardware compositing, which causes capture tools to show a black rectangle. Turn **OFF** **Use graphics acceleration / Hardware Acceleration** in your browser settings and restart your browser so the video captures cleanly.
 :::
 
-## Setup Overview
+### Add the window in GSM
 
-The basic workflow involves:
-1. Setting up a browser window or video player with your content
-2. Capturing that window using GSM/OBS
-4. Cropping the capture to show only the subtitle area (optional but recommended)
+On GSM's **Home** tab, click **`+ Add a game`** and pick your browser or media player window.
 
+- **OBS Mode tip**: If you prefer capturing only the video area instead of your browser tabs and URL bar, open OBS, right-click the window source → **Transform → Edit Transform**, and crop off the browser UI (or use GSM's interactive **Capture Preview Crop**!).
+- **Native Capture tip (Windows)**: Picking the browser window in Native Capture automatically isolates that browser's audio via WASAPI process loopback.
 
-## Step 1: Set Up Your Video Source
+<ImageFrame
+  src="/img/guides/obs-window-capture.png"
+  alt="OBS Window Capture configured on a browser window"
+  caption="When using OBS mode, Window Capture with Windows 10 (1903 and up) capture method works reliably for browsers and video players."
+  width="640px"
+/>
 
-Open your video content in a browser or video player. Common options include:
+### Draw your OCR box over the subtitle zone
 
-- **Web Browsers**: Chrome, Edge, Brave, Firefox
-- **Video Players**: VLC, MPC-HC, mpv
+Open GSM's **OCR** tab, open the Area Selector (or edit inline), and draw a **green box** tightly around where the hard-coded subtitles appear.
 
-:::tip Browser Compatibility
-Some users have reported that Chrome doesn't always appear in GSM's window capture dropdown. If you experience this issue, try using **Edge** or **Brave**, which tend to work more reliably. Alternatively, you can capture Chrome through OBS (see Step 3).
+- **Important**: If you cropped the browser window in OBS, keep in mind that the OCR preview matches your capture source — simply align the green box over the subtitle area shown inside the Area Selector preview.
+- Keep your box snug around the subtitles so moving video backgrounds don't trick OCR into re-scanning every frame!
+
+### Start Auto OCR & play!
+
+1. Select **Screen AI (Default)** or **Google Lens** (great for colorful/stylized YouTube captions).
+2. Set **Scan Speed** to **Normal (`0.5s`)** or **Fast (`0.2s`)** for fast-paced talking.
+3. Click **Start Auto OCR** and press play on your video!
+4. Look up words in the **Home Reading Pane**, **Text Feed**, or **In-Game Overlay** and mine cards just like normal — GSM trims the exact spoken voice line and captures a crisp video frame!
+
+</Steps>
+
+:::tip[Best Results for Stylized YouTube / Variety Show Text]
+YouTube editors love bold outlines, rotating text, and flashy colors. If offline **Screen AI** misses stylized captions, try **MeikiOCR** (for Japanese) or **Google Lens** (online) in the OCR tab, and add an **orange Exclusion box** over channel watermarks or corner logos!
 :::
-
-:::tip Install as App
-For a cleaner experience, consider installing your video site (e.g., BiliBili, Netflix) as a standalone app using your browser's "[Install as App](https://support.google.com/chrome/answer/9658361)" feature. This creates a dedicated window without browser UI clutter.
-:::
-
-:::warning DRM Note
-Some streaming services use DRM that may prevent screen capture. If you encounter issues, consider using a different video source or player that allows capturing, or disable Hardware Acceleration in your browser settings.
-:::
-
-## Step 2: Capture the Video in OBS
-
-### Option A: GSM Window Capture (Recommended)
-
-If you see the browser or video player window in GSM's dropdown, you can capture it directly by selecting it, and pressing "Window Capture".
-
-### Option B: Direct Window Capture (Recommended #2)
-
-1. Open OBS Studio
-2. Create a new scene for your video capture, call it something that makes sense to you, since it will be used to name the files.
-2. In the **Sources** panel, click the **+** button
-3. Select **Window Capture**
-4. Give it a name (e.g., "BiliBili Capture") and click **OK**
-5. In the window dropdown, select your browser or video player window.
-6. If available, use `Windows 10` Capture Method.
-7. Enable "Audio Output Capture" in OBS to capture audio from the video.
-8. Disable "Capture Cursor" unless you want the mouse cursor to appear in your screenshots.
-9. Click **OK**
-
-![OBS Window Capture Example](/img/guides/obs-window-capture.png)
-
-### Option B: Display Capture
-
-If window capture doesn't work for your setup:
-
-1. In OBS Sources, add a **Display Capture**
-2. Select your monitor
-3. You can crop it later to show only the video window
-
-:::warning Performance Note
-Display capture may use more system resources than window capture. Use window capture when possible.
-You will also need to enable Desktop Audio, which is not generally not recommended for a clean experience.
-:::
-
-## Step 3: Crop to Subtitle Area (Optional)
-
-To focus on the subtitle area and reduce file sizes:
-
-1. Right click on the Preview area in OBS, select **Transform > Edit Transform**
-2. Adjust the crop at the bottom to include just the video area.
-3. This will make your screenshots cleaner and your Anki cards more focused
-
-![Cropping the Output](/img/guides/crop-output.png)
-
-:::tip Why Crop?
-Cropping to just the subtitle area:
-- Makes screenshots cleaner for Anki cards
-- Reduces image file sizes
-- Helps you focus on the text when reviewing
-- Removes distracting UI elements
-:::
-
-## Step 4: OCR
-
-Now you can use GSM's OCR feature to capture the subtitles from your video content just as if it was a Game. Make sure to adjust the OCR area to match the subtitle position in the video. 
-
-:::note No crop?
-The cropped output and what GSM grabs for OCR is different, so don't be alarmed if the OCR config image doesn't match what you see in OBS.
-:::
-
-![GSM OCR Setup](/img/guides/hardsub-ocr-setup.png)
-
-## Step 5: Mine
-
-Just like with games, you can now mine the subtitles as they appear in the video, and they will be captured along with audio and screenshots.
-
-Happy mining! 🎬

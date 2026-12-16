@@ -1,0 +1,45 @@
+{
+  "tutorialSidebar": [
+    "overview",
+    {
+      "type": "category",
+      "label": "Getting Started",
+      "collapsed": false,
+      "items": [
+        "getting-started/index",
+        "getting-started/yomitan-anki",
+        "getting-started/windows",
+        "getting-started/linux",
+        "getting-started/macos",
+        "getting-started/deck"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Features",
+      "collapsed": false,
+      "items": [
+        "features/anki-enhancement",
+        "features/ocr",
+        "features/overlay",
+        "features/overlay-gamepad",
+        "features/longplay",
+        "features/ai-features",
+        "features/autolauncher",
+        "features/game-pausing"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Guides",
+      "items": [
+        "guides/custom-name-dictionary",
+        "guides/mining-hard-subbed-content",
+        "guides/incomplete-sentences",
+        "guides/plugins"
+      ]
+    },
+    "troubleshooting",
+    "settings"
+  ]
+}

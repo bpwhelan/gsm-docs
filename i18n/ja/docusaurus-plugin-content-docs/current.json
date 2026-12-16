@@ -1,0 +1,38 @@
+{
+  "version.label": {
+    "message": "最新版 (デスクトップアプリ)",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Start Here": {
+    "message": "はじめよう",
+    "description": "The label for category 'Start Here' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Install by Platform": {
+    "message": "OS 別インストール",
+    "description": "The label for category 'Install by Platform' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Getting Text From Games": {
+    "message": "ゲームからテキストを取得",
+    "description": "The label for category 'Getting Text From Games' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reading, Lookups & Mining": {
+    "message": "読書・辞書引き・マイニング",
+    "description": "The label for category 'Reading, Lookups & Mining' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Automation & Extras": {
+    "message": "自動化と便利機能",
+    "description": "The label for category 'Automation & Extras' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Stats, Library & Sync": {
+    "message": "統計・ライブラリ・同期",
+    "description": "The label for category 'Stats, Library & Sync' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.How-To Guides": {
+    "message": "実践ガイド",
+    "description": "The label for category 'How-To Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Help & Reference": {
+    "message": "ヘルプ・リファレンス",
+    "description": "The label for category 'Help & Reference' in sidebar 'tutorialSidebar'"
+  }
+}

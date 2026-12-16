@@ -1,11 +1,14 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+/* ============================================================================
+   GameSentenceMiner Documentation — Design System
+   Harmonized with GSM's native `gsm-dark` palette + crisp editorial light mode
+   ============================================================================ */
 
-/* You can override the default Infima variables here. */
 :root {
+  --ifm-font-family-base: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Light Mode Palette */
   --ifm-color-primary: #2563eb;
   --ifm-color-primary-dark: #1d4ed8;
   --ifm-color-primary-darker: #1e40af;
@@ -13,51 +16,407 @@
   --ifm-color-primary-light: #3b82f6;
   --ifm-color-primary-lighter: #60a5fa;
   --ifm-color-primary-lightest: #93c5fd;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  --ifm-background-color: #ffffff;
+  --ifm-background-surface-color: #f8fafc;
+  --ifm-navbar-background-color: rgba(255, 255, 255, 0.84);
+  --ifm-footer-background-color: #0f131b;
+
+  --gsm-surface-0: #ffffff;
+  --gsm-surface-1: #f8fafc;
+  --gsm-surface-2: #f1f5f9;
+  --gsm-border-subtle: rgba(15, 23, 42, 0.09);
+  --gsm-border-strong: rgba(15, 23, 42, 0.16);
+  --gsm-text-muted: #475569;
+  --gsm-accent-emerald: #10b981;
+  --gsm-accent-gold: #d97706;
+  --gsm-accent-glow: rgba(37, 99, 235, 0.14);
+  --gsm-card-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.05);
+  --gsm-card-shadow-hover: 0 4px 12px rgba(37, 99, 235, 0.1), 0 14px 32px rgba(15, 23, 42, 0.08);
+
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.72;
+  --ifm-code-font-size: 90%;
+  --ifm-code-border-radius: 6px;
+  --ifm-global-radius: 10px;
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-shadow: none;
+  --ifm-toc-border-color: var(--gsm-border-subtle);
+  --docusaurus-highlighted-code-line-bg: rgba(37, 99, 235, 0.08);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #3b82f6;
-  --ifm-color-primary-dark: #2563eb;
-  --ifm-color-primary-darker: #1d4ed8;
-  --ifm-color-primary-darkest: #1e40af;
-  --ifm-color-primary-light: #60a5fa;
-  --ifm-color-primary-lighter: #93c5fd;
-  --ifm-color-primary-lightest: #bfdbfe;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  /* Dark Mode Palette — harmonized with GSM desktop `gsm-dark` */
+  --ifm-color-primary: #7aa2ff;
+  --ifm-color-primary-dark: #5b8cff;
+  --ifm-color-primary-darker: #4b7eff;
+  --ifm-color-primary-darkest: #2660fa;
+  --ifm-color-primary-light: #99b8ff;
+  --ifm-color-primary-lighter: #a9c3ff;
+  --ifm-color-primary-lightest: #d7e4ff;
+
+  --ifm-background-color: #0e1117;
+  --ifm-background-surface-color: #151922;
+  --ifm-navbar-background-color: rgba(14, 17, 23, 0.82);
+  --ifm-footer-background-color: #0a0c10;
+
+  --ifm-font-color-base: #e6ebf5;
+  --ifm-font-color-secondary: #98a4bc;
+  --ifm-heading-color: #f4f7fc;
+
+  --gsm-surface-0: #0e1117;
+  --gsm-surface-1: #151922;
+  --gsm-surface-2: #1c2230;
+  --gsm-border-subtle: rgba(226, 232, 240, 0.085);
+  --gsm-border-strong: rgba(226, 232, 240, 0.16);
+  --gsm-text-muted: #98a4bc;
+  --gsm-accent-emerald: #6cc28b;
+  --gsm-accent-gold: #e5b243;
+  --gsm-accent-glow: rgba(122, 162, 255, 0.18);
+  --gsm-card-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.22);
+  --gsm-card-shadow-hover: 0 6px 20px rgba(122, 162, 255, 0.14), 0 16px 36px rgba(0, 0, 0, 0.35);
+
+  --docusaurus-highlighted-code-line-bg: rgba(122, 162, 255, 0.14);
+}
+
+/* ---------- Global Typography & Smooth Rendering ---------- */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+.markdown h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+}
+
+.markdown h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--gsm-border-subtle);
+}
+
+.markdown h3 {
+  font-size: 1.18rem;
+  letter-spacing: -0.012em;
+  font-weight: 700;
+  margin-top: 1.75rem;
+}
+
+.markdown p,
+.markdown li {
+  line-height: 1.75;
+}
+
+.markdown strong {
+  font-weight: 650;
+}
+
+.markdown a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* ---------- Glassmorphic Navbar ---------- */
+
+.navbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--gsm-border-subtle);
+  padding: 0 1.25rem;
+}
+
+.navbar__brand {
+  gap: 0.4rem;
+}
+
+.navbar__logo {
+  height: 2rem;
+  width: 2rem;
+}
+
+.navbar__title {
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.navbar__link {
+  font-weight: 550;
+  font-size: 0.92rem;
+}
+
+.navbar__link--active {
+  color: var(--ifm-color-primary);
+}
+
+/* Navbar social icons */
+.header-github-link::before,
+.header-discord-link::before {
+  content: '';
+  width: 21px;
+  height: 21px;
+  display: flex;
+  background-color: var(--ifm-navbar-link-color);
+  transition: background-color 150ms ease, transform 150ms ease;
 }
 
 .header-github-link::before {
-  content: "";
-  width: 24px;
-  height: 24px;
-  display: flex;
-  background-color: var(--ifm-navbar-link-color);
   mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/%3E%3C/svg%3E");
-  transition: background-color var(--ifm-transition-fast)
-    var(--ifm-transition-timing-default);
-}
-
-.header-github-link:hover::before {
-  background-color: var(--ifm-navbar-link-hover-color);
 }
 
 .header-discord-link::before {
-  content: "";
-  width: 24px;
-  height: 24px;
-  display: flex;
-  background-color: var(--ifm-navbar-link-color);
   mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z'/%3E%3C/svg%3E");
-  transition: background-color var(--ifm-transition-fast)
-    var(--ifm-transition-timing-default);
 }
 
+.header-github-link:hover::before,
 .header-discord-link:hover::before {
-  background-color: var(--ifm-navbar-link-hover-color);
+  background-color: var(--ifm-color-primary);
+  transform: translateY(-1px);
 }
+
+/* ---------- Sidebar Refinement ---------- */
+
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--gsm-border-subtle) !important;
+}
+
+.menu {
+  padding: 0.9rem 0.75rem 2rem !important;
+  font-size: 0.9rem;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--gsm-text-muted);
+  margin-top: 0.65rem;
+}
+
+.menu__link {
+  border-radius: 8px;
+  padding: 0.42rem 0.75rem;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  background: var(--gsm-accent-glow);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .menu__link:hover:not(.menu__link--active) {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* ---------- Tables ---------- */
+
+.markdown table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--gsm-border-subtle);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+}
+
+.markdown table thead tr {
+  background: var(--gsm-surface-1);
+}
+
+.markdown table th {
+  text-align: left;
+  font-weight: 650;
+  font-size: 0.84rem;
+  letter-spacing: 0.015em;
+  color: var(--gsm-text-muted);
+  border: none;
+  border-bottom: 1px solid var(--gsm-border-strong);
+  padding: 0.7rem 0.95rem;
+}
+
+.markdown table td {
+  border: none;
+  border-bottom: 1px solid var(--gsm-border-subtle);
+  padding: 0.68rem 0.95rem;
+  vertical-align: top;
+}
+
+.markdown table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown table tbody tr:nth-child(2n) {
+  background: transparent;
+}
+
+.markdown table tbody tr:hover {
+  background: var(--gsm-surface-1);
+}
+
+/* Responsive horizontal scroll wrapper for wide tables */
+@media (max-width: 768px) {
+  .markdown table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* ---------- Tactile Keyboard Shortcuts (<kbd>) ---------- */
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45em;
+  padding: 0.14rem 0.48rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ifm-font-color-base);
+  background: var(--gsm-surface-1);
+  border: 1px solid var(--gsm-border-strong);
+  border-bottom-width: 2.5px;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+  vertical-align: middle;
+}
+
+/* ---------- Inline Code & Code Blocks ---------- */
+
+code {
+  border: 1px solid var(--gsm-border-subtle);
+  background: var(--gsm-surface-1);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+}
+
+pre code {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.theme-code-block {
+  border: 1px solid var(--gsm-border-subtle);
+  border-radius: 10px;
+  box-shadow: var(--gsm-card-shadow);
+}
+
+/* ---------- Modern Admonitions ---------- */
+
+.theme-admonition {
+  border-radius: 10px;
+  border: 1px solid var(--gsm-border-subtle);
+  border-left-width: 4px;
+  box-shadow: none;
+}
+
+[data-theme='dark'] .alert--info {
+  --ifm-alert-background-color: rgba(122, 162, 255, 0.08);
+  --ifm-alert-border-color: #7aa2ff;
+}
+
+[data-theme='dark'] .alert--success {
+  --ifm-alert-background-color: rgba(108, 194, 139, 0.09);
+  --ifm-alert-border-color: #6cc28b;
+}
+
+[data-theme='dark'] .alert--warning {
+  --ifm-alert-background-color: rgba(229, 178, 67, 0.09);
+  --ifm-alert-border-color: #e5b243;
+}
+
+[data-theme='dark'] .alert--danger {
+  --ifm-alert-background-color: rgba(239, 107, 107, 0.1);
+  --ifm-alert-border-color: #ef6b6b;
+}
+
+[data-theme='dark'] .alert--secondary {
+  --ifm-alert-background-color: rgba(148, 163, 184, 0.08);
+  --ifm-alert-border-color: #64748b;
+}
+
+/* ---------- Details / Collapsible Spoilers ---------- */
+
+details {
+  border: 1px solid var(--gsm-border-subtle) !important;
+  background: var(--gsm-surface-1) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  border-bottom: 1px solid var(--gsm-border-subtle);
+  gap: 0.25rem;
+}
+
+.tabs__item {
+  border-radius: 8px 8px 0 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.95rem;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+/* ---------- Pagination & Footer ---------- */
+
+.pagination-nav__link {
+  border: 1px solid var(--gsm-border-subtle);
+  border-radius: 12px;
+  background: var(--gsm-surface-1);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--gsm-card-shadow);
+}
+
+.footer {
+  border-top: 1px solid var(--gsm-border-subtle);
+}
+
+.footer__title {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #cbd5e1;
+}
+
+/* ---------- Version Badge Styling ---------- */
+
+.theme-doc-version-badge {
+  background: rgba(229, 178, 67, 0.14) !important;
+  color: var(--gsm-accent-gold) !important;
+  border: 1px solid rgba(229, 178, 67, 0.35) !important;
+  font-weight: 650;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* ---------- Desktop App Embedded Docs Chrome Controls ---------- */
+/* Preserved for GSM in-app links: ?docusaurus-data-navbar=false&docusaurus-data-sidebar=false&docusaurus-data-footer=false */
 
 html[data-navbar='false'] .theme-layout-navbar,
 html[data-navbar='false'] .navbar {
