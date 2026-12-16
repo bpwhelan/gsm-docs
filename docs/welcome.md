@@ -22,14 +22,7 @@ description: Overview of GameSentenceMiner — what it does, how it works, and w
 
 Every session follows one loop:
 
-```mermaid
-flowchart LR
-    A["Your Game"] --> B["Capture Dialogue\nHook · OCR · Speech"]
-    B --> C["Look Up Words\nOverlay · Home Feed"]
-    C --> D["Create Anki Card\nYomitan · OwOtan · Hachidori"]
-    D --> E["Auto-Enhanced Card\nAudio · Screenshot · AI"]
-    B --> F["Immersion Stats\nSpeed · Kanji · Goals"]
-```
+<GsmLoopDiagram locale="en" />
 
 1. **Play normally** while GSM records a rolling video/audio replay buffer (OBS Studio or experimental built-in Native Capture).
 2. **Capture dialogue** via built-in text hookers (game memory), built-in offline OCR (screen), or Windows Speech Recognition (spoken audio).

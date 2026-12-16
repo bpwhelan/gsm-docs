@@ -293,15 +293,15 @@ const config: Config = {
       theme: { light: 'neutral', dark: 'dark' },
       options: {
         flowchart: {
-          htmlLabels: false,
+          htmlLabels: true,
           useMaxWidth: true,
-          padding: 18,
+          padding: 16,
           nodeSpacing: 45,
           rankSpacing: 52,
           curve: 'basis',
         },
         themeVariables: {
-          fontFamily: 'Inter, Noto Sans JP, system-ui, sans-serif',
+          fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
           fontSize: '14px',
         },
       },

@@ -11,17 +11,7 @@ Pick the best way to send game dialogue to GSM for word lookups and card mining.
 
 ## Quick Decision Guide
 
-```mermaid
-flowchart TD
-    A["Pick your game"] --> B{"VN, RPG Maker, Wine/Proton,\nor Switch emulator?"}
-    B -- "Yes (Win / Linux)" --> C["Try Built-In Text Hooking\nLunaHook · Textractor · Agent"]
-    B -- "No (3D, Console, macOS)" --> D{"On-screen subtitles\nor text boxes?"}
-    C --> E{"Clean text?"}
-    E -- "Yes" --> F["Done — instant, 100% accurate"]
-    E -- "No" --> D
-    D -- "Yes" --> G["Use Built-In OCR\nScreenAI · OneOCR · Meiki · Lens"]
-    D -- "Voice only" --> H["Try Speech Recognition\nWindows · Experimental"]
-```
+<TextSourceDecisionFlow locale="en" />
 
 ## Comparing Every Method Side by Side
 

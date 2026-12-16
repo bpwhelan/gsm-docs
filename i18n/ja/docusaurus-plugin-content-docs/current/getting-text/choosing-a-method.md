@@ -11,17 +11,7 @@ description: ゲームに合うテキストフック・OCR・音声認識・外�
 
 ## かんたん判断ガイド
 
-```mermaid
-flowchart TD
-    A["プレイするゲームを選ぶ"] --> B{"VN・RPG ツクール・Wine/Proton・\nSwitch エミュレーター？"}
-    B -- "はい (Win / Linux)" --> C["内蔵テキストフックを試す\nLunaHook · Textractor · Agent"]
-    B -- "いいえ (3D・家庭用・macOS)" --> D{"画面に字幕や\nテキストがある？"}
-    C --> E{"正確に取得できた？"}
-    E -- "はい" --> F["完了 — 即時・100% 正確"]
-    E -- "いいえ" --> D
-    D -- "はい" --> G["内蔵 OCR を使う\nScreenAI · OneOCR · Meiki · Lens"]
-    D -- "音声のみ" --> H["音声認識を試す\nWindows・実験的機能"]
-```
+<TextSourceDecisionFlow locale="ja" />
 
 ## 取得方法の比較一覧
 
